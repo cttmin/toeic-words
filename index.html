@@ -1105,6 +1105,10 @@ function settle(ok) {
   $("#fb").innerHTML = ok
     ? `<span class="ok-t">정답이에요.</span> <b>${esc(it.word)}</b> ${esc(it.meaning)}`
     : `정답 · <b>${esc(it.word)}</b> ${esc(it.meaning)}<br>${retryLink}`;
+  // STEP 3: 답을 낸 뒤에는 예문 해석도 보여 줌 (풀 때는 숨김)
+  const sent = $("#app .card .card-head");
+  if (S.step === 3 && it.translation && sent && !$("#app .card .trans"))
+    sent.insertAdjacentHTML("afterend", `<p class="trans">${markTranslation(it)}</p>`);
   $("#hint").classList.add("hide");
   $("#go").textContent = "다음";
 }
