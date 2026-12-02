@@ -288,4 +288,7 @@ const PRON = {
   "separately": "ˈsepərətli", "remodel": "ˌriːˈmɑːdəl", "internal": "ɪnˈtɜːrnəl", "discard": "dɪˈskɑːrd",
   "typical": "ˈtɪpɪkəl", "industrial": "ɪnˈdʌstriəl", "needs": "niːdz", "customer service": "ˈkʌstəmər ˈsɜːrvɪs",
   "specialize in": "ˈspeʃəlaɪz ɪn", "for free": "fər friː",
+  // 회화 01
+  "work out": "wɜːrk aʊt", "take a break": "teɪk ə breɪk", "go to the gym": "ɡoʊ tə ðə dʒɪm", "be from": "bi frʌm",
+  "introvert": "ˈɪntrəvɜːrt", "get closer to": "ɡet ˈkloʊsər tə", "awkward": "ˈɔːkwərd", "in demand": "ɪn dɪˈmænd",
 };

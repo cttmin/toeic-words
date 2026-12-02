@@ -1063,4 +1063,16 @@ const WORDS = [
     ["specialize in", "~을 전문으로 하다", "The firm specializes in tax law.", "그 회사는 세법을 전문으로 합니다.", "전문"],
     ["for free", "무료로", "Children under five can enter for free.", "5세 미만 어린이는 무료로 입장할 수 있습니다.", "무료"],
   ]},
+
+  // 회화 복습: 수업 하루에서 꼭 가져갈 문장 (노트는 ninedots/최태민/회화/)
+  { chapter: "회화 복습", day: "회화 01 · 12-02", items: [
+    ["work out", "운동하다", "I worked out really hard today.", "나는 오늘 정말 열심히 운동했어요.", "운동했어요"],
+    ["take a break", "쉬다, 휴학하다", "I'm taking a break from school.", "나는 학교를 잠시 쉬고 있어요.", "쉬고"],
+    ["go to the gym", "헬스장에 가다", "I go to the gym every morning.", "나는 매일 아침 헬스장에 가요.", "헬스장에 가요"],
+    ["be from", "~ 출신이다", "My teacher is from the Philippines.", "우리 선생님은 필리핀 출신이에요.", "출신"],
+    ["introvert", "내성적인 사람", "I'm an introvert, so I only greet my close friends.", "나는 내성적인 사람이라서 친한 친구에게만 인사해요.", "내성적인 사람"],
+    ["get closer to", "~와 더 가까워지다", "I want to learn Japanese so I can get closer to him.", "그와 더 가까워지려고 일본어를 배우고 싶어요.", "더 가까워지려고"],
+    ["awkward", "어색한", "I feel shy and awkward when I meet new people.", "새로운 사람을 만나면 부끄럽고 어색해요.", "어색해요"],
+    ["in demand", "수요가 많은", "I want to become a developer because developers are in demand.", "개발자는 수요가 많아서 개발자가 되고 싶어요.", "수요가 많아서"],
+  ]},
 ];

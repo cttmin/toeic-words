@@ -276,4 +276,7 @@ const KOR = {
   "separately": "[쎄]퍼럿리", "remodel": "리[마]들", "internal": "인[털]널", "discard": "디[스깔]드",
   "typical": "[티]피컬", "industrial": "인[더]스트리얼", "needs": "[니]즈", "customer service": "[커]스터멀 [썰]비스",
   "specialize in": "[스뻬]셜라이즈 인", "for free": "폴 [프리]",
+  // 회화 01
+  "work out": "[월]크 [아]웃", "take a break": "[테]익 어 [브레]익", "go to the gym": "[고]우 투 더 [짐]", "be from": "비 [프럼]",
+  "introvert": "[인]트러벌트", "get closer to": "겟 [클]로우설 투", "awkward": "[아]-크월드", "in demand": "인 디[맨]드",
 };
