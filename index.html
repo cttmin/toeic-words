@@ -599,14 +599,14 @@ const STEPS = [
   { en: "Fill in", ko: "예문 보고 뜻 쓰기", color: "var(--green)" },
   { en: "Word only", ko: "단어만 보고 뜻 쓰기", color: "var(--indigo)" },
 ];
-// 회화 챕터는 고르기 · 쓰기 없이 듣고 따라 말하기만
+// 회화 챕터는 고르기 · 쓰기 없이 듣기만
 const TALK = "회화 복습";
 const isTalk = () => chapterDays().some(d => (d.chapterOrig || d.chapter) === TALK);
 function stepRows(fn, total, talk = false) {
   return `<div class="group">` + (talk ? [1] : [1, 2, 3, 4]).map(n => `
     <button class="cell ico step-row" ${total ? "" : "disabled"} onclick="${fn}(${n})">
       <span class="ic" style="background:${STEPS[n].color}">${n}</span>
-      <span class="grow two"><div>${talk ? "Listen & Speak" : STEPS[n].en}</div><div class="sub">${talk ? "듣고 따라 말하기" : `STEP ${n} · ${STEPS[n].ko}`}</div></span>
+      <span class="grow two"><div>${talk ? "Listen" : STEPS[n].en}</div><div class="sub">${talk ? "문장 듣기" : `STEP ${n} · ${STEPS[n].ko}`}</div></span>
       ${ICON.chev}
     </button>`).join("") + `</div>`;
 }
