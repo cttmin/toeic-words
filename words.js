@@ -1064,7 +1064,7 @@ const WORDS = [
     ["for free", "무료로", "Children under five can enter for free.", "5세 미만 어린이는 무료로 입장할 수 있습니다.", "무료"],
   ]},
 
-  // 회화 복습: 수업 하루에서 꼭 가져갈 문장 (노트는 ninedots/최태민/회화/)
+  // 회화 복습: 수업 하루에서 꼭 가져갈 문장 (노트는 문서 폴더의 「회화 복습」)
   { chapter: "회화 복습", day: "회화 01 · 12-02", items: [
     ["work out", "운동하다", "I worked out really hard today.", "나는 오늘 정말 열심히 운동했어요.", "운동했어요"],
     ["take a break", "쉬다, 휴학하다", "I'm taking a break from school.", "나는 학교를 잠시 쉬고 있어요.", "쉬고"],
@@ -1074,5 +1074,16 @@ const WORDS = [
     ["get closer to", "~와 더 가까워지다", "I want to learn Japanese so I can get closer to him.", "그와 더 가까워지려고 일본어를 배우고 싶어요.", "더 가까워지려고"],
     ["awkward", "어색한", "I feel shy and awkward when I meet new people.", "새로운 사람을 만나면 부끄럽고 어색해요.", "어색해요"],
     ["in demand", "수요가 많은", "I want to become a developer because developers are in demand.", "개발자는 수요가 많아서 개발자가 되고 싶어요.", "수요가 많아서"],
+  ]},
+  { chapter: "회화 복습", day: "회화 02 · 12-03", items: [
+    ["go back to school", "복학하다", "I'm taking a break from school, but I'll go back to school next year.", "지금은 휴학 중이지만 내년에 복학할 거예요.", "복학할 거예요"],
+    ["visit", "방문하다 (to 없이)", "I'd like to visit Australia because the views are beautiful.", "경치가 아름다워서 호주에 가 보고 싶어요.", "가 보고"],
+    ["watch a football match", "축구 경기를 보다", "I want to go to England to watch a football match.", "축구 경기를 보러 영국에 가고 싶어요.", "축구 경기를 보러"],
+    ["be born in", "~에서 태어나다", "I was born in Incheon.", "나는 인천에서 태어났어요.", "태어났어요"],
+    ["be famous for", "~로 유명하다", "My hometown is famous for its ocean.", "내 고향은 바다로 유명해요.", "유명해요"],
+    ["head to", "~로 가다, 향하다", "Bro, I'm heading to my house now.", "형, 나 지금 집에 가는 중이야.", "가는 중이야"],
+    ["prefer", "더 좋아하다", "I prefer big cities because they have a lot of famous restaurants.", "유명한 식당이 많아서 나는 대도시를 더 좋아해요.", "더 좋아해요"],
+    ["eat out", "외식하다", "I only go out when I eat out with my family.", "나는 가족과 외식할 때만 밖에 나가요.", "외식할 때"],
+    ["communicate with", "~와 소통하다", "I want to improve my English to communicate with my foreign friends.", "외국인 친구들과 소통하려고 영어 실력을 늘리고 싶어요.", "소통하려고"],
   ]},
 ];

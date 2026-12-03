@@ -279,4 +279,7 @@ const KOR = {
   // 회화 01
   "work out": "[월]크 [아]웃", "take a break": "[테]익 어 [브레]익", "go to the gym": "[고]우 투 더 [짐]", "be from": "비 [프럼]",
   "introvert": "[인]트러벌트", "get closer to": "겟 [클]로우설 투", "awkward": "[아]-크월드", "in demand": "인 디[맨]드",
+  // 회화 02
+  "go back to school": "[고]우 [백] 투 [스꿀]", "visit": "[비]짓", "watch a football match": "[왓]치 어 [풋]볼 [매]치",
+  "be born in": "비 [본] 인", "head to": "[헤]드 투", "eat out": "이[라]웃", "communicate with": "커[뮤]니케잇 위드",
 };

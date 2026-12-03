@@ -291,4 +291,7 @@ const PRON = {
   // 회화 01
   "work out": "wɜːrk aʊt", "take a break": "teɪk ə breɪk", "go to the gym": "ɡoʊ tə ðə dʒɪm", "be from": "bi frʌm",
   "introvert": "ˈɪntrəvɜːrt", "get closer to": "ɡet ˈkloʊsər tə", "awkward": "ˈɔːkwərd", "in demand": "ɪn dɪˈmænd",
+  // 회화 02
+  "go back to school": "ɡoʊ bæk tə skuːl", "visit": "ˈvɪzɪt", "watch a football match": "wɑːtʃ ə ˈfʊtbɔːl mætʃ",
+  "be born in": "bi bɔːrn ɪn", "head to": "hed tə", "eat out": "iːt aʊt", "communicate with": "kəˈmjuːnɪkeɪt wɪð",
 };
