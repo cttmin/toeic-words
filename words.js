@@ -1086,4 +1086,15 @@ const WORDS = [
     ["eat out", "외식하다", "I only go out when I eat out with my family.", "나는 가족과 외식할 때만 밖에 나가요.", "외식할 때"],
     ["communicate with", "~와 소통하다", "I want to improve my English to communicate with my foreign friends.", "외국인 친구들과 소통하려고 영어 실력을 늘리고 싶어요.", "소통하려고"],
   ]},
+  { chapter: "회화 복습", day: "회화 03 · 12-04", items: [
+    ["get motion sickness", "멀미하다", "I get motion sickness when I ride a bus.", "나는 버스를 타면 멀미를 해요.", "멀미를 해요"],
+    ["take the subway", "지하철을 타다", "I take the subway to school every day.", "나는 매일 지하철을 타고 학교에 가요.", "지하철을 타고"],
+    ["how far", "얼마나 먼", "How far is your university from your house?", "학교가 집에서 얼마나 멀어요?", "얼마나 멀어요"],
+    ["rarely", "거의 ~않다", "I rarely take a taxi because it's expensive.", "택시는 비싸서 거의 안 타요.", "거의 안 타요"],
+    ["amusement park", "놀이공원", "My city is famous for Everland, a big amusement park.", "우리 도시는 큰 놀이공원인 에버랜드로 유명해요.", "놀이공원"],
+    ["adult", "어른", "I went there a lot as a child, but now I'm an adult.", "어릴 때 거기 많이 갔는데 이제는 어른이에요.", "어른이에요"],
+    ["hassle", "귀찮은 일", "Some people drive because public transport is a hassle.", "대중교통이 귀찮아서 차를 모는 사람도 있어요.", "귀찮아서"],
+    ["go up", "오르다", "Taxi fares in Korea have gone up these days.", "요즘 한국 택시비가 올랐어요.", "올랐어요"],
+    ["slip", "미끄러지다", "When it snows, I take the bus because it doesn't slip easily.", "눈이 오면 버스는 잘 안 미끄러져서 버스를 타요.", "미끄러져서"],
+  ]},
 ];

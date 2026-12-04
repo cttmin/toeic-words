@@ -282,4 +282,7 @@ const KOR = {
   // 회화 02
   "go back to school": "[고]우 [백] 투 [스꿀]", "visit": "[비]짓", "watch a football match": "[왓]치 어 [풋]볼 [매]치",
   "be born in": "비 [본] 인", "head to": "[헤]드 투", "eat out": "이[라]웃", "communicate with": "커[뮤]니케잇 위드",
+  // 회화 03
+  "get motion sickness": "겟 [모]우션 [씩]니스", "take the subway": "[테]익 더 [썹]웨이", "how far": "하우 [팔]", "rarely": "[레]얼리",
+  "amusement park": "어[뮤]즈먼트 [팔]크", "adult": "어[덜]트", "hassle": "[해]슬", "go up": "고우 [업]", "slip": "[슬립]",
 };

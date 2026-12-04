@@ -294,4 +294,7 @@ const PRON = {
   // 회화 02
   "go back to school": "ɡoʊ bæk tə skuːl", "visit": "ˈvɪzɪt", "watch a football match": "wɑːtʃ ə ˈfʊtbɔːl mætʃ",
   "be born in": "bi bɔːrn ɪn", "head to": "hed tə", "eat out": "iːt aʊt", "communicate with": "kəˈmjuːnɪkeɪt wɪð",
+  // 회화 03
+  "get motion sickness": "ɡet ˈmoʊʃən ˈsɪknəs", "take the subway": "teɪk ðə ˈsʌbweɪ", "how far": "haʊ fɑːr", "rarely": "ˈrerli",
+  "amusement park": "əˈmjuːzmənt pɑːrk", "adult": "əˈdʌlt", "hassle": "ˈhæsəl", "go up": "ɡoʊ ʌp", "slip": "slɪp",
 };
