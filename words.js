@@ -1097,4 +1097,15 @@ const WORDS = [
     ["go up", "오르다", "Taxi fares in Korea have gone up these days.", "요즘 한국 택시비가 올랐어요.", "올랐어요"],
     ["slip", "미끄러지다", "When it snows, I take the bus because it doesn't slip easily.", "눈이 오면 버스는 잘 안 미끄러져서 버스를 타요.", "미끄러져서"],
   ]},
+  { chapter: "회화 복습", day: "회화 04 · 12-04", items: [
+    ["get used to", "~에 익숙해지다", "It's hard to get used to cold showers.", "찬물 샤워는 익숙해지기 어려워요.", "익숙해지기"],
+    ["fall asleep", "잠들다", "I work out late at night so I can fall asleep easily.", "쉽게 잠들려고 밤늦게 운동해요.", "잠들려고"],
+    ["family business", "가족 사업", "I'm going to join the family business after I graduate.", "졸업하면 가족 사업에 합류할 거예요.", "가족 사업"],
+    ["used to", "(예전에) ~하곤 했다", "I used to go to bathhouses when I was a child.", "어릴 때는 목욕탕에 가곤 했어요.", "가곤 했어요"],
+    ["military service", "군 복무", "Three years ago, I did my military service.", "3년 전에 군 복무를 했어요.", "군 복무"],
+    ["mandatory", "의무적인, 필수인", "In the military, going to the sauna together was mandatory.", "군대에서는 다 같이 사우나에 가는 게 필수였어요.", "필수였어요"],
+    ["ticklish", "간지럼을 타는", "I'm ticklish, so I don't like body scrubs.", "나는 간지럼을 타서 때밀이를 안 좋아해요.", "간지럼을 타서"],
+    ["so-so", "그저 그런", "Sikhye tastes so-so. It's not bad, but it's not great.", "식혜는 맛이 그저 그래요. 나쁘진 않은데 아주 맛있지도 않아요.", "그저 그래요"],
+    ["take turns", "번갈아 하다", "I take turns between the hot bath and the cold bath.", "뜨거운 탕과 냉탕을 번갈아 들어가요.", "번갈아"],
+  ]},
 ];

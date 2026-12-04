@@ -285,4 +285,7 @@ const KOR = {
   // 회화 03
   "get motion sickness": "겟 [모]우션 [씩]니스", "take the subway": "[테]익 더 [썹]웨이", "how far": "하우 [팔]", "rarely": "[레]얼리",
   "amusement park": "어[뮤]즈먼트 [팔]크", "adult": "어[덜]트", "hassle": "[해]슬", "go up": "고우 [업]", "slip": "[슬립]",
+  // 회화 04
+  "get used to": "겟 [유]스투", "fall asleep": "[폴] 어[슬립]", "family business": "[패]멀리 [비]즈니스", "used to": "[유]스투",
+  "military service": "[밀]리테리 [썰]비스", "ticklish": "[티]클리시", "so-so": "[쏘]우 쏘우", "take turns": "[테]익 [턴]즈",
 };

@@ -297,4 +297,7 @@ const PRON = {
   // 회화 03
   "get motion sickness": "ɡet ˈmoʊʃən ˈsɪknəs", "take the subway": "teɪk ðə ˈsʌbweɪ", "how far": "haʊ fɑːr", "rarely": "ˈrerli",
   "amusement park": "əˈmjuːzmənt pɑːrk", "adult": "əˈdʌlt", "hassle": "ˈhæsəl", "go up": "ɡoʊ ʌp", "slip": "slɪp",
+  // 회화 04
+  "get used to": "ɡet ˈjuːst tə", "fall asleep": "fɔːl əˈsliːp", "family business": "ˈfæməli ˈbɪznəs", "used to": "ˈjuːst tə",
+  "military service": "ˈmɪləteri ˈsɜːrvɪs", "ticklish": "ˈtɪklɪʃ", "so-so": "ˈsoʊ soʊ", "take turns": "teɪk tɜːrnz",
 };
