@@ -288,4 +288,7 @@ const KOR = {
   // 회화 04
   "get used to": "겟 [유]스투", "fall asleep": "[폴] 어[슬립]", "family business": "[패]멀리 [비]즈니스", "used to": "[유]스투",
   "military service": "[밀]리테리 [썰]비스", "ticklish": "[티]클리시", "so-so": "[쏘]우 쏘우", "take turns": "[테]익 [턴]즈",
+  // 회화 05
+  "tell the difference": "[텔] 더 [디]프런스", "efficiently": "이[피]션틀리", "depend on": "디[펜]드 언",
+  "develop": "디[벨]럽", "unfair": "언[페]얼", "vocabulary": "보우[캐]뷸레리",
 };

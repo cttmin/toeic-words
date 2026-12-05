@@ -1108,4 +1108,15 @@ const WORDS = [
     ["so-so", "그저 그런", "Sikhye tastes so-so. It's not bad, but it's not great.", "식혜는 맛이 그저 그래요. 나쁘진 않은데 아주 맛있지도 않아요.", "그저 그래요"],
     ["take turns", "번갈아 하다", "I take turns between the hot bath and the cold bath.", "뜨거운 탕과 냉탕을 번갈아 들어가요.", "번갈아"],
   ]},
+  { chapter: "회화 복습", day: "회화 05 · 12-06", items: [
+    ["tell the difference", "구별하다", "It's not easy to tell the difference between AI songs and real singers.", "AI 노래와 진짜 가수를 구별하기가 쉽지 않아요.", "구별하기가"],
+    ["replace", "대체하다", "I think AI could replace some developers.", "AI가 일부 개발자를 대체할 수도 있다고 생각해요.", "대체할 수도"],
+    ["eventually", "결국", "My job could eventually be replaced by AI.", "내 일도 결국 AI로 대체될 수 있어요.", "결국"],
+    ["efficiently", "효율적으로", "AI can do programming tasks more easily and efficiently.", "AI는 프로그래밍 일을 더 쉽고 효율적으로 할 수 있어요.", "효율적으로"],
+    ["depend on", "~에 의존하다", "Some students depend on AI for their homework.", "어떤 학생들은 숙제를 AI에 의존해요.", "의존해요"],
+    ["useful", "유용한", "AI is very useful for me when I study English.", "영어 공부할 때 AI가 나한테 아주 유용해요.", "유용해요"],
+    ["develop", "키우다, 발전시키다", "I don't use AI for exams because it won't help me develop my knowledge.", "AI는 내 지식을 키우는 데 도움이 안 돼서 시험공부엔 안 써요.", "키우는 데"],
+    ["unfair", "불공평한", "It's unfair to real singers if AI songs join the competition.", "AI 노래가 대회에 나오면 진짜 가수들에게 불공평해요.", "불공평해요"],
+    ["vocabulary", "어휘", "My teacher said I need to improve my vocabulary.", "선생님이 내 어휘를 늘려야 한다고 했어요.", "어휘"],
+  ]},
 ];

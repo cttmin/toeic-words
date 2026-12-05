@@ -300,4 +300,7 @@ const PRON = {
   // 회화 04
   "get used to": "ɡet ˈjuːst tə", "fall asleep": "fɔːl əˈsliːp", "family business": "ˈfæməli ˈbɪznəs", "used to": "ˈjuːst tə",
   "military service": "ˈmɪləteri ˈsɜːrvɪs", "ticklish": "ˈtɪklɪʃ", "so-so": "ˈsoʊ soʊ", "take turns": "teɪk tɜːrnz",
+  // 회화 05
+  "tell the difference": "tel ðə ˈdɪfrəns", "efficiently": "ɪˈfɪʃəntli", "depend on": "dɪˈpend ɑːn",
+  "develop": "dɪˈveləp", "unfair": "ʌnˈfer", "vocabulary": "voʊˈkæbjəleri",
 };
