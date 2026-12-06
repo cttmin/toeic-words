@@ -291,4 +291,10 @@ const KOR = {
   // 회화 05
   "tell the difference": "[텔] 더 [디]프런스", "efficiently": "이[피]션틀리", "depend on": "디[펜]드 언",
   "develop": "디[벨]럽", "unfair": "언[페]얼", "vocabulary": "보우[캐]뷸레리",
+  // 회화 01–05 더한 문장
+  "tired": "[타]이얼드", "go shopping": "고우 [샤]핑", "recently": "[리]쓴리", "productive": "프러[덕]티브", "prevent": "프리[벤]트", "almost the same": "[올]모우스트 더 [쎄]임",
+  "go home": "고우 [홈]", "hometown": "[홈]타운", "better than": "[베]럴 댄", "the most": "더 [모]우스트",
+  "by subway": "바이 [썹]웨이", "get to": "[겟] 투", "anymore": "애니[모]얼", "less expensive": "[레]스 익[스뻰]시브", "how old": "하우 [오]울드", "thank you for": "[땡]큐 펄",
+  "tough": "[터]프", "since": "[씬]스", "take over": "[테]익 [오]우벌", "major": "[메]이졀", "fun": "[펀]", "taste": "[테]이스트",
+  "sound good": "[싸]운드 [굿]", "give me energy": "[기]브 미 [에]널지", "be replaced by": "비 리[플]레이스트 바이", "study for": "[스]떠디 펄", "might": "[마]잇",
 };

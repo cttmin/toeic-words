@@ -303,4 +303,10 @@ const PRON = {
   // 회화 05
   "tell the difference": "tel ðə ˈdɪfrəns", "efficiently": "ɪˈfɪʃəntli", "depend on": "dɪˈpend ɑːn",
   "develop": "dɪˈveləp", "unfair": "ʌnˈfer", "vocabulary": "voʊˈkæbjəleri",
+  // 회화 01–05 더한 문장
+  "tired": "ˈtaɪərd", "go shopping": "ɡoʊ ˈʃɑːpɪŋ", "recently": "ˈriːsəntli", "productive": "prəˈdʌktɪv", "prevent": "prɪˈvent", "almost the same": "ˈɔːlmoʊst ðə seɪm",
+  "go home": "ɡoʊ hoʊm", "hometown": "ˈhoʊmtaʊn", "better than": "ˈbetər ðæn", "the most": "ðə moʊst",
+  "by subway": "baɪ ˈsʌbweɪ", "get to": "ɡet tə", "anymore": "ˌeniˈmɔːr", "less expensive": "les ɪkˈspensɪv", "how old": "haʊ oʊld", "thank you for": "ˈθæŋk ju fər",
+  "tough": "tʌf", "since": "sɪns", "take over": "teɪk ˈoʊvər", "major": "ˈmeɪdʒər", "fun": "fʌn", "taste": "teɪst",
+  "sound good": "saʊnd ɡʊd", "give me energy": "ɡɪv mi ˈenərdʒi", "be replaced by": "bi rɪˈpleɪst baɪ", "study for": "ˈstʌdi fər", "might": "maɪt",
 };
