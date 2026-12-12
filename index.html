@@ -174,7 +174,8 @@
   /* 고쳐 말하기 */
   .fx-lab { font-size: 13px; color: var(--secondary); margin-bottom: 6px; letter-spacing: -0.08px; }
   .fx-again { color: var(--orange); font-weight: 600; }
-  .fx-said { color: var(--secondary); text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 1.5px; }
+  .fx-ko { font-weight: 600; }
+  .fx-said { margin: 0; font-size: 16px; line-height: 1.4; letter-spacing: -0.3px; color: var(--secondary); text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 1.5px; }
   .fx-fixed { font-weight: 600; }
   .linkbtn { border: 0; background: none; padding: 8px 0 0; color: var(--tint); font-size: 15px; font-weight: 400; }
   .linkbtn:active { opacity: .4; }
@@ -638,7 +639,7 @@ function fixItems() {
   if (typeof FIXES === "undefined") return [];
   return chapterDays().filter(d => db.picked.includes(d.name)).flatMap(d => {
     const key = d.orig || d.name;
-    return (FIXES[key] || []).map(([said, fixed, why]) => ({ said, fixed, why, day: d.name, key: key + "||" + said }));
+    return (FIXES[key] || []).map(([said, ko, fixed, why]) => ({ said, ko, fixed, why, day: d.name, key: key + "||" + said }));
   });
 }
 function fixNote() {
@@ -665,15 +666,17 @@ function fixShow() {
   render(navbar(textBtn("닫기", "home()"), "고쳐 말하기", `<span class="bar-txt">${F.i + 1} / ${n}</span>`, false) +
     `<div class="progress"><div style="width:${((F.i + 1) / n) * 100}%"></div></div>
     <div class="card">
-      <div class="fx-lab">${esc(f.day)} · 내가 한 말${db.fixAgain.includes(f.key) ? ` · <span class="fx-again">다시 보는 문장</span>` : ""}</div>
-      <p class="sent fx-said">${esc(f.said)}</p>
+      <div class="fx-lab">${esc(f.day)} · 하려던 말${db.fixAgain.includes(f.key) ? ` · <span class="fx-again">다시 보는 문장</span>` : ""}</div>
+      <p class="sent fx-ko">${esc(f.ko)}</p>
+      <div class="fx-lab" style="margin-top:14px">수업 때 내가 한 말</div>
+      <p class="fx-said">${esc(f.said)}</p>
       <div class="hr"></div>
       ${F.shown ? `
         <div class="fx-lab">이렇게</div>
         <p class="sent fx-fixed">${esc(f.fixed)}</p>
         <p class="trans">${esc(f.why)}</p>
         <div class="pills"><button class="pill" onclick="say(F.list[F.i].fixed)">${ICON.speaker}듣기</button><button class="pill" onclick="say(F.list[F.i].fixed, 0.7)">${ICON.tortoise}천천히</button></div>`
-      : `<p class="trans">소리 내어 고쳐 말해 본 뒤 아래를 누르세요.</p>`}
+      : `<p class="trans">위 뜻을 영어로 소리 내어 고쳐 말해 본 뒤 아래를 누르세요.</p>`}
     </div>
     <div class="btns">${F.shown
       ? `<button class="btn gray" onclick="fixMark(false)">다시 볼래요</button><button class="btn" onclick="fixMark(true)">맞게 말했어요</button>`
