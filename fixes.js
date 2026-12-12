@@ -137,3 +137,63 @@ const FIXES = {
     ["Pass the certificate. I feel very adjusted.", "자격증 시험에 붙었을 때 완전 녹초가 됐어요.", "When I passed the certificate exam, I felt exhausted.", "exhausted 발음, 과거 felt", 9],
   ],
 };
+
+// 「습관 연습」: 반복 습관 한 장(00_반복_습관_한장.md)의 습관마다 새 문장으로 연습
+// 같은 실수를 처음 보는 문장에서도 안 하게. 한 줄 = [하려던 말(한국어), 영어]
+const DRILLS = [
+  { n: 1, title: "지난 일은 과거형", rule: "어제 · 그때 · ~전에가 나오면 동사에 -ed (불규칙은 bought, went, ate …)", items: [
+    ["어제 친구랑 축구했어요.", "I played soccer with my friend yesterday."],
+    ["지난주에 새 신발을 샀어요.", "I bought new shoes last week."],
+    ["오늘 아침에 늦게 일어나서 수업을 놓쳤어요.", "I woke up late this morning, so I missed my class."],
+    ["주말에 가족이랑 외식했어요.", "I ate out with my family on the weekend."],
+  ]},
+  { n: 2, title: "어릴 때 · 예전에 · 어릴 때부터", rule: "when I was a child (그때) · used to (예전엔 했다) · since I was a child (쭉 해 왔다)", items: [
+    ["어릴 때 수영을 배웠어요.", "I learned to swim when I was a child."],
+    ["예전엔 게임을 많이 했어요.", "I used to play a lot of games."],
+    ["어릴 때부터 축구를 좋아했어요.", "I've liked soccer since I was a child."],
+    ["어릴 때는 매운 음식을 못 먹었어요.", "I couldn't eat spicy food when I was a child."],
+  ]},
+  { n: 3, title: "주어 + 동사부터", rule: "「그게 ~하다」는 It's, 「~이 있다 · 많다」는 There is / There are", items: [
+    ["오늘 날씨 정말 좋아요.", "It's really nice today."],
+    ["영어로 말하는 건 어려워요.", "It's hard to speak in English."],
+    ["우리 동네에는 카페가 많아요.", "There are a lot of cafes in my neighborhood."],
+    ["나는 지하철로 학교에 가요.", "I go to school by subway."],
+  ]},
+  { n: 4, title: "a · the · 복수 -s", rule: "하나면 a / an, 서로 아는 곳은 the, 여러 개면 -s", items: [
+    ["나는 대학생이에요.", "I'm a university student."],
+    ["어제 헬스장에 갔어요.", "I went to the gym yesterday."],
+    ["나는 친구가 많아요.", "I have a lot of friends."],
+    ["사과 하나랑 달걀 두 개를 먹었어요.", "I ate an apple and two eggs."],
+  ]},
+  { n: 5, title: "want to · try to", rule: "want · try · need 뒤에는 to + 동사", items: [
+    ["일본에 가 보고 싶어요.", "I want to go to Japan."],
+    ["어제 일찍 자려고 했어요.", "I tried to go to bed early yesterday."],
+    ["영어를 더 잘하고 싶어요.", "I want to speak English better."],
+    ["매일 운동하려고 노력하고 있어요.", "I'm trying to work out every day."],
+  ]},
+  { n: 6, title: "전치사", rule: "listen to · go to · borrow from · study for · famous for — 단 go home, visit (to 없음)", items: [
+    ["나는 음악 듣는 걸 좋아해요.", "I like listening to music."],
+    ["지난여름에 부산에 갔어요.", "I went to Busan last summer."],
+    ["친구한테 돈을 빌렸어요.", "I borrowed money from my friend."],
+    ["시험공부를 하고 있어요.", "I'm studying for an exam."],
+    ["나 이제 집에 가.", "I'm going home now."],
+  ]},
+  { n: 7, title: "질문 모양대로 답하기", rule: "Do → do, Are → am, Did → did, Have → have", items: [
+    ["(Do you like coffee?) 네, 좋아해요.", "Yes, I do."],
+    ["(Are you tired?) 네, 피곤해요.", "Yes, I am."],
+    ["(Did you watch it?) 아니요, 안 봤어요.", "No, I didn't."],
+    ["(Have you been to Japan?) 네, 가 봤어요.", "Yes, I have."],
+  ]},
+  { n: 8, title: "알맞은 단어 고르기", rule: "아이쇼핑 = window shopping, 빌려주다 = lend, 귀찮다 = a hassle, 재밌다 = fun, 내 관심 = interested", items: [
+    ["나는 아이쇼핑하는 걸 좋아해요.", "I like window shopping."],
+    ["친구한테 돈을 좀 빌려줬어요.", "I lent my friend some money."],
+    ["설거지는 귀찮아요.", "Doing the dishes is a hassle."],
+    ["나는 역사에 관심이 있어요.", "I'm interested in history."],
+  ]},
+  { n: 9, title: "헷갈리는 발음", rule: "twelve ↔ twenty, exhausted ↔ adjusted, live ↔ leave, adult — 앱이 알아들으면 성공", items: [
+    ["열두 살 때 축구를 시작했어요.", "I started playing soccer when I was twelve."],
+    ["오늘 완전 녹초예요.", "I'm exhausted today."],
+    ["어디 살아요? 언제 떠나요?", "Where do you live? When do you leave?"],
+    ["나는 이제 어른이에요.", "I'm an adult now."],
+  ]},
+];

@@ -177,6 +177,17 @@
   .fx-ko { font-weight: 600; }
   .fx-said { margin: 0; font-size: 16px; line-height: 1.4; letter-spacing: -0.3px; color: var(--secondary); text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 1.5px; }
   .fx-fixed { font-weight: 600; }
+  .fx-rule { margin-top: 10px; font-size: 14px; line-height: 1.4; color: var(--indigo); background: color-mix(in srgb, var(--indigo) 10%, transparent); border-radius: 8px; padding: 8px 10px; }
+  .fx-heard { margin: 0 0 8px; font-size: 16px; line-height: 1.4; font-style: italic; }
+  .fx-ok { color: var(--green); font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .fx-ok svg { width: 18px; height: 18px; }
+  .fx-no { color: var(--orange); font-weight: 600; }
+  .fx-diff { font-size: 14px; color: var(--secondary); margin-top: 4px; }
+  .fx-diff b { color: var(--red); } .fx-diff s { color: var(--red); }
+  .fx-err { color: var(--red); font-size: 14px; margin: 10px 0 0; }
+  .btn svg { width: 20px; height: 20px; vertical-align: -4px; margin-right: 4px; }
+  .fx-rec { background: var(--red); animation: fxpulse 1.2s ease-in-out infinite; }
+  @keyframes fxpulse { 50% { opacity: .7; } }
   .linkbtn { border: 0; background: none; padding: 8px 0 0; color: var(--tint); font-size: 15px; font-weight: 400; }
   .linkbtn:active { opacity: .4; }
   .fb .ok-t { color: var(--green); font-weight: 600; }
@@ -323,6 +334,9 @@ function normalize() {
   if (!db.removed) db.removed = [];
   if (!db.known) db.known = [];
   if (!db.fixAgain) db.fixAgain = [];
+  if (!db.fixSR) db.fixSR = {};
+  for (const k of db.fixAgain) if (!db.fixSR[k]) db.fixSR[k] = { l: 0, d: 0, at: 0 }; // 예전 「다시 볼래요」 → 틀린 문장
+  db.fixAgain = [];
   if (db.skipKnown === undefined) db.skipKnown = true;
   for (const d of db.days) if (!d.chapter) d.chapter = MY;
   if (!db.seen) db.seen = db.days.flatMap(d => d.items.map(it => d.name + "||" + it.word.toLowerCase()));
@@ -624,17 +638,26 @@ function stepRows(fn, total, talk = false) {
       <span class="grow two"><div>${talk ? "Listen" : STEPS[n].en}</div><div class="sub">${talk ? "문장 듣기" : `STEP ${n} · ${STEPS[n].ko}`}</div></span>
       ${ICON.chev}
     </button>`).join("") + (talk ? `
-    <button class="cell ico" ${fixItems().length ? "" : "disabled"} onclick="startFix()">
+    <button class="cell ico" ${fixItems().length ? "" : "disabled"} onclick="startFix('fix')">
       <span class="ic" style="background:var(--orange)">2</span>
       <span class="grow two"><div>Fix it</div><div class="sub">내가 한 말 고쳐 말하기</div></span>
+      ${ICON.chev}
+    </button>
+    <button class="cell ico" onclick="startFix('drill')">
+      <span class="ic" style="background:var(--indigo)">3</span>
+      <span class="grow two"><div>Habit drill</div><div class="sub">자주 틀리는 습관을 새 문장으로</div></span>
       ${ICON.chev}
     </button>` : "") + `</div>` + (talk ? fixNote() : "");
 }
 
-/* ---------- 회화: 고쳐 말하기 (fixes.js — 수업에서 내가 실제로 한 말) ---------- */
-// 틀린 내 말을 보고 → 소리 내어 고쳐 말해 보고 → 고친 문장을 듣고 → 맞았는지 스스로 고름.
-// 「다시 볼래요」 한 문장은 db.fixAgain 에 남아 다음에 먼저 나옴 (기기 동기화도 됨).
+/* ---------- 회화: 고쳐 말하기 · 습관 연습 (fixes.js) ----------
+   한국어 뜻을 보고 → 마이크로 영어로 말하면 앱이 받아 적어 고친 문장과 비교 → 정답을 듣고 → 맞음/틀림.
+   간격 반복: 맞히면 1 → 3 → 7 → 21 → 60일 뒤 다시, 틀리면 바로 다시 (db.fixSR, 기기 동기화). */
 let F = null;
+const SRI = [0, 1, 3, 7, 21, 60];               // 단계별 다시 나올 때까지 날 수
+const DAY_MS = 864e5;
+const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+const MIC = `<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 function fixItems() {
   if (typeof FIXES === "undefined") return [];
   return chapterDays().filter(d => db.picked.includes(d.name)).flatMap(d => {
@@ -642,67 +665,160 @@ function fixItems() {
     return (FIXES[key] || []).map(([said, ko, fixed, why]) => ({ said, ko, fixed, why, day: d.name, key: key + "||" + said }));
   });
 }
-function fixNote() {
-  const all = fixItems(), again = all.filter(f => db.fixAgain.includes(f.key)).length;
-  return `<div class="sf">${all.length ? `고른 Day에서 내가 수업 때 한 말 ${all.length}개를 고쳐 말해요.` +
-    (again ? ` 다시 볼 ${again}개가 먼저 나와요.` : "") : "고른 Day에는 아직 고칠 문장이 없어요."}</div>`;
+function drillItems() {
+  if (typeof DRILLS === "undefined") return [];
+  return DRILLS.flatMap(g => g.items.map(([ko, fixed]) => ({ ko, fixed, why: g.rule, day: `습관 ${g.n} · ${g.title}`, key: `drill||${g.n}||${fixed}` })));
 }
-function startFix(list) {
+const modeItems = m => m === "drill" ? drillItems() : fixItems();
+const srOf = f => db.fixSR[f.key];
+function srPlan(all) {
+  const now = Date.now();
+  const due = all.filter(f => srOf(f) && srOf(f).d <= now).sort((a, b) => srOf(a).l - srOf(b).l);
+  const fresh = all.filter(f => !srOf(f));
+  const later = all.filter(f => srOf(f) && srOf(f).d > now).sort((a, b) => srOf(a).d - srOf(b).d);
+  return { due, fresh, later };
+}
+function fixNote() {
+  const line = (name, all) => {
+    if (!all.length) return "";
+    const p = srPlan(all), wrong = p.due.filter(f => srOf(f).l === 0).length;
+    return `${name}: 오늘 복습 ${p.due.length}개` + (wrong ? `(틀린 것 ${wrong})` : "") + ` · 새 문장 ${p.fresh.length}개`;
+  };
+  return `<div class="sf">${[line("Fix it", fixItems()), line("Habit drill", drillItems())].filter(Boolean).join("\n")}\n맞힌 문장은 1·3·7·21일 뒤에 다시 나와요.${Rec ? "" : "\n이 브라우저는 마이크 채점을 못 해서 스스로 맞음/틀림을 골라요."}</div>`;
+}
+function startFix(mode, list) {
   if (!list) {
-    const all = fixItems();
-    const again = shuffle(all.filter(f => db.fixAgain.includes(f.key)));
-    let rest = all.filter(f => !db.fixAgain.includes(f.key));
-    if (db.shuffle || multiDay()) rest = shuffle(rest);
-    list = again.concat(rest).slice(0, db.count);
+    const p = srPlan(modeItems(mode));
+    let fresh = p.fresh;
+    if (mode === "drill" || db.shuffle || multiDay()) fresh = shuffle(fresh);
+    list = p.due.concat(fresh).slice(0, db.count);
+    if (!list.length) {
+      if (!p.later.length) return;
+      const days = Math.max(1, Math.ceil((srOf(p.later[0]).d - Date.now()) / DAY_MS));
+      return askOK("오늘 할 문장을 다 했어요", `다음 복습은 ${days}일 뒤예요.\n그래도 미리 해 볼까요?`, "미리 하기").then(ok => ok && startFix(mode, p.later.slice(0, db.count)));
+    }
   }
-  if (!list.length) return;
-  F = { list, i: 0, shown: false, again: [] };
+  F = { mode, list, i: 0, again: [] };
+  fixReset(); fixShow();
+}
+function fixReset() { Object.assign(F, { shown: false, heard: "", res: null, tries: 0, failed: false, listening: false, err: "" }); }
+
+// 말한 문장 비교: 소문자 · 줄임말 풀기 · 숫자를 글자로 → 단어 단위 LCS
+const NUMW = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split(" ");
+const numWord = n => n <= 20 ? NUMW[n] : n < 100 ? ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"][Math.floor(n / 10)] + (n % 10 ? " " + NUMW[n % 10] : "") : String(n);
+function normWords(s) {
+  s = s.toLowerCase().replace(/[’‘`]/g, "'").replace(/-/g, " ")
+    .replace(/\bwon't\b/g, "will not").replace(/\bcan't\b/g, "can not").replace(/\bcannot\b/g, "can not")
+    .replace(/n't\b/g, " not").replace(/'m\b/g, " am").replace(/'re\b/g, " are").replace(/'ve\b/g, " have")
+    .replace(/'ll\b/g, " will").replace(/'d\b/g, " would").replace(/'s\b/g, " is")
+    .replace(/\d+/g, n => numWord(+n)).replace(/[^a-z' ]/g, " ");
+  return s.split(/\s+/).filter(Boolean);
+}
+function compareSaid(target, heard) {
+  const T = normWords(target), H = normWords(heard);
+  const dp = Array.from({ length: T.length + 1 }, () => new Array(H.length + 1).fill(0));
+  for (let i = T.length - 1; i >= 0; i--) for (let j = H.length - 1; j >= 0; j--)
+    dp[i][j] = T[i] === H[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const missing = [], extra = [];
+  let i = 0, j = 0;
+  while (i < T.length || j < H.length) {
+    if (i < T.length && j < H.length && T[i] === H[j]) { i++; j++; }
+    else if (j < H.length && (i >= T.length || dp[i][j + 1] >= dp[i + 1][j])) extra.push(H[j++]);
+    else missing.push(T[i++]);
+  }
+  return { missing, extra, pass: !missing.length && !extra.length, score: dp[0][0] / Math.max(T.length, 1) };
+}
+function fixListen() {
+  if (!Rec || F.listening) return;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  const r = new Rec();
+  r.lang = "en-US"; r.interimResults = false; r.maxAlternatives = 5;
+  r.onresult = e => fixHeard([...e.results[0]].map(a => a.transcript));
+  r.onerror = e => {
+    if (!F) return;
+    F.listening = false;
+    F.err = /not-allowed|service-not-allowed/.test(e.error) ? "마이크 권한을 허용해 주세요. (설정 → 사파리 → 마이크)"
+      : e.error === "no-speech" ? "소리가 안 들렸어요. 다시 눌러 말해 보세요." : "잘 못 들었어요. 다시 해 보세요.";
+    fixShow();
+  };
+  r.onend = () => { if (F && F.listening) { F.listening = false; fixShow(); } };
+  F.rec = r; F.listening = true; F.err = "";
+  try { r.start(); } catch (e) { F.listening = false; F.err = "마이크를 켜지 못했어요."; }
   fixShow();
+}
+function fixStopListen() { if (F && F.rec) try { F.rec.stop(); } catch (e) {} }
+function fixHeard(alts) {
+  const f = F.list[F.i];
+  const best = alts.map(t => ({ t, r: compareSaid(f.fixed, t) })).sort((a, b) => (b.r.pass - a.r.pass) || (b.r.score - a.r.score) || (a.r.extra.length - b.r.extra.length))[0];
+  F.listening = false; F.heard = best.t; F.res = best.r; F.tries++;
+  if (!best.r.pass) F.failed = true;
+  F.shown = true; fixShow();
+  say(f.fixed);
 }
 function fixShow() {
   S = null; screen = fixShow;
   if (F.i >= F.list.length) return fixDone();
-  const f = F.list[F.i], n = F.list.length;
-  render(navbar(textBtn("닫기", "home()"), "고쳐 말하기", `<span class="bar-txt">${F.i + 1} / ${n}</span>`, false) +
+  const f = F.list[F.i], n = F.list.length, rec = srOf(f), drill = F.mode === "drill";
+  const tag = rec && rec.l === 0 ? ` · <span class="fx-again">틀렸던 문장</span>` : rec ? ` · 복습` : "";
+  const r = F.res;
+  const verdict = !r ? "" : r.pass
+    ? `<div class="fx-ok">${ICON.check} 맞았어요!${F.failed ? " (처음엔 틀려서 곧 다시 나와요)" : ""}</div>`
+    : `<div class="fx-no">${r.score >= 0.8 ? "거의 맞았어요" : "다시 해 봐요"}</div>` +
+      (r.missing.length ? `<div class="fx-diff">빠진 말: <b>${esc(r.missing.join(" · "))}</b></div>` : "") +
+      (r.extra.length ? `<div class="fx-diff">더 들어간 말: <s>${esc(r.extra.join(" · "))}</s></div>` : "");
+  const micBtn = F.listening
+    ? `<button class="btn fx-rec" onclick="fixStopListen()">${MIC}듣는 중… 다 말하면 눌러요</button>`
+    : `<button class="btn" onclick="fixListen()">${MIC}${F.tries ? "다시 말하기" : "영어로 말하기"}</button>`;
+  render(navbar(textBtn("닫기", "home()"), drill ? "습관 연습" : "고쳐 말하기", `<span class="bar-txt">${F.i + 1} / ${n}</span>`, false) +
     `<div class="progress"><div style="width:${((F.i + 1) / n) * 100}%"></div></div>
     <div class="card">
-      <div class="fx-lab">${esc(f.day)} · 하려던 말${db.fixAgain.includes(f.key) ? ` · <span class="fx-again">다시 보는 문장</span>` : ""}</div>
+      <div class="fx-lab">${esc(f.day)} · 하려던 말${tag}</div>
       <p class="sent fx-ko">${esc(f.ko)}</p>
+      ${drill ? `<div class="fx-rule">${esc(f.why)}</div>` : `
       <div class="fx-lab" style="margin-top:14px">수업 때 내가 한 말</div>
-      <p class="fx-said">${esc(f.said)}</p>
+      <p class="fx-said">${esc(f.said)}</p>`}
       <div class="hr"></div>
+      ${F.heard ? `<div class="fx-lab">앱이 들은 말</div><p class="fx-heard">${esc(F.heard)}</p>${verdict}<div class="hr"></div>` : ""}
       ${F.shown ? `
         <div class="fx-lab">이렇게</div>
         <p class="sent fx-fixed">${esc(f.fixed)}</p>
-        <p class="trans">${esc(f.why)}</p>
+        ${drill ? "" : `<p class="trans">${esc(f.why)}</p>`}
         <div class="pills"><button class="pill" onclick="say(F.list[F.i].fixed)">${ICON.speaker}듣기</button><button class="pill" onclick="say(F.list[F.i].fixed, 0.7)">${ICON.tortoise}천천히</button></div>`
-      : `<p class="trans">위 뜻을 영어로 소리 내어 고쳐 말해 본 뒤 아래를 누르세요.</p>`}
-    </div>
-    <div class="btns">${F.shown
-      ? `<button class="btn gray" onclick="fixMark(false)">다시 볼래요</button><button class="btn" onclick="fixMark(true)">맞게 말했어요</button>`
-      : `<button class="btn gray" onclick="fixPrev()" ${F.i ? "" : "disabled"} style="flex:0 0 32%">이전</button><button class="btn" onclick="fixReveal()">고친 문장 보기</button>`}
-    </div>`);
+      : `<p class="trans">${Rec ? "위 뜻을 영어로 말해 보세요. 앱이 듣고 채점해요." : "위 뜻을 영어로 소리 내어 말해 본 뒤 아래를 누르세요."}</p>`}
+      ${F.err ? `<p class="fx-err">${esc(F.err)}</p>` : ""}
+    </div>` +
+    (!F.shown ? (Rec
+      ? `<div class="btns"><button class="btn gray" onclick="fixPrev()" ${F.i ? "" : "disabled"} style="flex:0 0 28%">이전</button>${micBtn}</div>
+         <div style="text-align:center"><button class="linkbtn" onclick="fixReveal()">말하지 않고 정답 보기</button></div>`
+      : `<div class="btns"><button class="btn gray" onclick="fixPrev()" ${F.i ? "" : "disabled"} style="flex:0 0 32%">이전</button><button class="btn" onclick="fixReveal()">고친 문장 보기</button></div>`)
+    : r && r.pass
+      ? `<div class="btns"><button class="btn gray" onclick="fixListen()" style="flex:0 0 40%">${MIC}한 번 더</button><button class="btn" onclick="fixMark(!F.failed)">다음</button></div>`
+      : `${Rec ? `<div class="btns">${micBtn}</div>` : ""}
+         <div class="btns"><button class="btn gray" onclick="fixMark(false)">다시 볼래요</button><button class="btn gray" onclick="fixMark(true)">맞게 말했어요</button></div>`));
 }
-function fixReveal() { F.shown = true; fixShow(); say(F.list[F.i].fixed); }
-function fixPrev() { if (F.i > 0) { F.i--; F.shown = false; fixShow(); } }
+function fixReveal() { F.shown = true; F.failed = F.failed || !F.res; fixShow(); say(F.list[F.i].fixed); }
+function fixPrev() { if (F.i > 0) { fixStopListen(); F.i--; fixReset(); fixShow(); } }
 function fixMark(ok) {
-  const f = F.list[F.i];
-  db.fixAgain = db.fixAgain.filter(k => k !== f.key);
-  if (!ok) { db.fixAgain.push(f.key); if (!F.again.includes(f)) F.again.push(f); }
+  fixStopListen();
+  const f = F.list[F.i], old = srOf(f), now = Date.now();
+  const l = ok ? Math.min((old ? old.l : 0) + 1, SRI.length - 1) : 0;
+  const today = new Date(); today.setHours(4, 0, 0, 0);       // 새벽 4시 기준으로 하루
+  db.fixSR[f.key] = { l, d: ok ? today.getTime() + SRI[l] * DAY_MS : now, at: now };
+  if (!ok && !F.again.includes(f)) F.again.push(f);
   save();
-  F.i++; F.shown = false; fixShow();
+  F.i++; fixReset(); fixShow();
 }
 function fixDone() {
-  const n = F.list.length, w = F.again.length;
-  render(navbar(textBtn("완료", "home()", true), "고쳐 말하기", "", false) + `
+  const n = F.list.length, w = F.again.length, mode = F.mode;
+  render(navbar(textBtn("완료", "home()", true), mode === "drill" ? "습관 연습" : "고쳐 말하기", "", false) + `
     <div class="done">
       <div class="circle" style="background:${w ? "var(--orange)" : "var(--green)"}">${w ? ICON.star : ICON.check}</div>
       <div class="big">${n - w} / ${n}</div>
-      <div class="small">${w ? `다시 볼 ${w}개는 다음에 먼저 나와요.` : "모두 맞게 말했어요."}</div>
+      <div class="small">${w ? `틀린 ${w}개는 다음에 맨 먼저 나와요.` : "모두 맞게 말했어요."}<br>맞힌 문장은 1·3·7·21일 뒤에 다시 나와요.</div>
     </div>
     <div class="stack">
-      ${w ? `<button class="btn" onclick="startFix(shuffle(F.again))">다시 볼 ${w}개 지금 다시</button>` : ""}
-      <button class="btn gray" onclick="startFix(shuffle(F.list))">한 번 더</button>
+      ${w ? `<button class="btn" onclick="startFix(F.mode, shuffle(F.again))">틀린 ${w}개 지금 다시</button>` : ""}
+      <button class="btn gray" onclick="startFix(F.mode)">다음 문장 더 하기</button>
     </div>`);
 }
 function home() {
@@ -1526,6 +1642,8 @@ function mergeData(a, b) {
   out.seen = uni(a.seen, b.seen); out.removed = uni(a.removed, b.removed);
   out.picked = uni(a.picked, b.picked);
   out.fixAgain = uni(a.fixAgain, b.fixAgain);
+  out.fixSR = Object.assign({}, a.fixSR);                 // 문장마다 더 최근에 푼 기록
+  for (const [k, v] of Object.entries(b.fixSR || {})) if (!out.fixSR[k] || (v.at || 0) > (out.fixSR[k].at || 0)) out.fixSR[k] = v;
   out.chapterAlias = Object.assign({}, b.chapterAlias, a.chapterAlias);
   out.days = out.days || [];
   for (const d of b.days || []) {
