@@ -309,4 +309,12 @@ const PRON = {
   "by subway": "baɪ ˈsʌbweɪ", "get to": "ɡet tə", "anymore": "ˌeniˈmɔːr", "less expensive": "les ɪkˈspensɪv", "how old": "haʊ oʊld", "thank you for": "ˈθæŋk ju fər",
   "tough": "tʌf", "since": "sɪns", "take over": "teɪk ˈoʊvər", "major": "ˈmeɪdʒər", "fun": "fʌn", "taste": "teɪst",
   "sound good": "saʊnd ɡʊd", "give me energy": "ɡɪv mi ˈenərdʒi", "be replaced by": "bi rɪˈpleɪst baɪ", "study for": "ˈstʌdi fər", "might": "maɪt",
+  // 회화 06
+  "feel well": "fiːl wel", "familiar with": "fəˈmɪljər wɪð", "ago": "əˈɡoʊ", "water park": "ˈwɔːtər pɑːrk", "check": "tʃek",
+  "scam": "skæm", "suspicious": "səˈspɪʃəs", "tell": "tel", "borrow money from": "ˈbɑːroʊ ˈmʌni frʌm", "lend": "lend",
+  "cut ties with": "kʌt taɪz wɪð", "pay back": "peɪ bæk", "money back": "ˈmʌni bæk", "careful": "ˈkerfəl", "hidden intentions": "ˈhɪdn ɪnˈtenʃənz",
+  // 회화 07
+  "take your time": "teɪk jər taɪm", "verify": "ˈverɪfaɪ", "transfer to": "trænsˈfɜːr tə", "cheat on": "tʃiːt ɑːn", "under pressure": "ˈʌndər ˈpreʃər",
+  "too good": "tuː ɡʊd", "on paper": "ɑːn ˈpeɪpər", "report": "rɪˈpɔːrt", "professor": "prəˈfesər", "knowledge": "ˈnɑːlɪdʒ",
+  "catch": "kætʃ", "proctor": "ˈprɑːktər",
 };

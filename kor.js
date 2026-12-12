@@ -297,4 +297,12 @@ const KOR = {
   "by subway": "바이 [썹]웨이", "get to": "[겟] 투", "anymore": "애니[모]얼", "less expensive": "[레]스 익[스뻰]시브", "how old": "하우 [오]울드", "thank you for": "[땡]큐 펄",
   "tough": "[터]프", "since": "[씬]스", "take over": "[테]익 [오]우벌", "major": "[메]이졀", "fun": "[펀]", "taste": "[테]이스트",
   "sound good": "[싸]운드 [굿]", "give me energy": "[기]브 미 [에]널지", "be replaced by": "비 리[플]레이스트 바이", "study for": "[스]떠디 펄", "might": "[마]잇",
+  // 회화 06
+  "feel well": "[필] [웰]", "familiar with": "퍼[밀]리얼 위드", "ago": "어[고]우", "water park": "[워]럴 [팔]크", "check": "[첵]",
+  "scam": "스[깸]", "suspicious": "써[스삐]셔스", "tell": "[텔]", "borrow money from": "[바]로우 [머]니 프럼", "lend": "[렌]드",
+  "cut ties with": "[컷] [타]이즈 위드", "pay back": "[페]이 [백]", "money back": "[머]니 [백]", "careful": "[케]얼풀", "hidden intentions": "[히]든 인[텐]션즈",
+  // 회화 07
+  "take your time": "[테]익 유얼 [타]임", "verify": "[베]리파이", "transfer to": "트랜스[펄] 투", "cheat on": "[칫] 언", "under pressure": "[언]덜 [프레]셜",
+  "too good": "[투] [굿]", "on paper": "언 [페]이펄", "report": "리[폴]트", "professor": "프러[페]썰", "knowledge": "[날]리지",
+  "catch": "[캐]치", "proctor": "[프락]털",
 };
