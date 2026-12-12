@@ -171,6 +171,11 @@
   .fb { font-size: 15px; padding: 10px 16px 0; color: var(--secondary); min-height: 28px; }
   .fb b { color: var(--label); font-weight: 600; }
   .fb.ok { color: var(--green); font-weight: 600; }
+  /* 고쳐 말하기 */
+  .fx-lab { font-size: 13px; color: var(--secondary); margin-bottom: 6px; letter-spacing: -0.08px; }
+  .fx-again { color: var(--orange); font-weight: 600; }
+  .fx-said { color: var(--secondary); text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 1.5px; }
+  .fx-fixed { font-weight: 600; }
   .linkbtn { border: 0; background: none; padding: 8px 0 0; color: var(--tint); font-size: 15px; font-weight: 400; }
   .linkbtn:active { opacity: .4; }
   .fb .ok-t { color: var(--green); font-weight: 600; }
@@ -268,6 +273,7 @@
 <script src="words.js"></script>
 <script src="pron.js"></script>
 <script src="kor.js"></script>
+<script src="fixes.js"></script>
 <script>
 /* ---------- 아이콘 (SF Symbols 느낌) ---------- */
 const ICON = {
@@ -315,6 +321,7 @@ function normalize() {
   if (!db.count) db.count = 10;
   if (!db.removed) db.removed = [];
   if (!db.known) db.known = [];
+  if (!db.fixAgain) db.fixAgain = [];
   if (db.skipKnown === undefined) db.skipKnown = true;
   for (const d of db.days) if (!d.chapter) d.chapter = MY;
   if (!db.seen) db.seen = db.days.flatMap(d => d.items.map(it => d.name + "||" + it.word.toLowerCase()));
@@ -347,6 +354,13 @@ function mergeWords() {
       }
       day.items.push(toItem(a)); db.seen.push(k);
     }
+  }
+  // 회화 복습 Day 는 words.js 그대로 맞춤 (Day 순서를 바꾸거나 문장을 고쳐도 예전 문장이 남지 않게)
+  for (const d of WORDS) {
+    if (d.chapter !== TALK) continue;
+    const day = db.days.find(x => (x.orig || x.name) === d.day);
+    if (!day) continue;
+    day.items = d.items.map(a => { const it = toItem(a); return day.items.find(x => keyOf(x) === keyOf(it)) || it; });
   }
   // 고른 챕터에 체크된 Day 가 하나도 없으면 첫 Day 를 골라 둠
   const cds = chapterDays();
@@ -608,10 +622,88 @@ function stepRows(fn, total, talk = false) {
       <span class="ic" style="background:${STEPS[n].color}">${n}</span>
       <span class="grow two"><div>${talk ? "Listen" : STEPS[n].en}</div><div class="sub">${talk ? "문장 듣기" : `STEP ${n} · ${STEPS[n].ko}`}</div></span>
       ${ICON.chev}
-    </button>`).join("") + `</div>`;
+    </button>`).join("") + (talk ? `
+    <button class="cell ico" ${fixItems().length ? "" : "disabled"} onclick="startFix()">
+      <span class="ic" style="background:var(--orange)">2</span>
+      <span class="grow two"><div>Fix it</div><div class="sub">내가 한 말 고쳐 말하기</div></span>
+      ${ICON.chev}
+    </button>` : "") + `</div>` + (talk ? fixNote() : "");
+}
+
+/* ---------- 회화: 고쳐 말하기 (fixes.js — 수업에서 내가 실제로 한 말) ---------- */
+// 틀린 내 말을 보고 → 소리 내어 고쳐 말해 보고 → 고친 문장을 듣고 → 맞았는지 스스로 고름.
+// 「다시 볼래요」 한 문장은 db.fixAgain 에 남아 다음에 먼저 나옴 (기기 동기화도 됨).
+let F = null;
+function fixItems() {
+  if (typeof FIXES === "undefined") return [];
+  return chapterDays().filter(d => db.picked.includes(d.name)).flatMap(d => {
+    const key = d.orig || d.name;
+    return (FIXES[key] || []).map(([said, fixed, why]) => ({ said, fixed, why, day: d.name, key: key + "||" + said }));
+  });
+}
+function fixNote() {
+  const all = fixItems(), again = all.filter(f => db.fixAgain.includes(f.key)).length;
+  return `<div class="sf">${all.length ? `고른 Day에서 내가 수업 때 한 말 ${all.length}개를 고쳐 말해요.` +
+    (again ? ` 다시 볼 ${again}개가 먼저 나와요.` : "") : "고른 Day에는 아직 고칠 문장이 없어요."}</div>`;
+}
+function startFix(list) {
+  if (!list) {
+    const all = fixItems();
+    const again = shuffle(all.filter(f => db.fixAgain.includes(f.key)));
+    let rest = all.filter(f => !db.fixAgain.includes(f.key));
+    if (db.shuffle || multiDay()) rest = shuffle(rest);
+    list = again.concat(rest).slice(0, db.count);
+  }
+  if (!list.length) return;
+  F = { list, i: 0, shown: false, again: [] };
+  fixShow();
+}
+function fixShow() {
+  S = null; screen = fixShow;
+  if (F.i >= F.list.length) return fixDone();
+  const f = F.list[F.i], n = F.list.length;
+  render(navbar(textBtn("닫기", "home()"), "고쳐 말하기", `<span class="bar-txt">${F.i + 1} / ${n}</span>`, false) +
+    `<div class="progress"><div style="width:${((F.i + 1) / n) * 100}%"></div></div>
+    <div class="card">
+      <div class="fx-lab">${esc(f.day)} · 내가 한 말${db.fixAgain.includes(f.key) ? ` · <span class="fx-again">다시 보는 문장</span>` : ""}</div>
+      <p class="sent fx-said">${esc(f.said)}</p>
+      <div class="hr"></div>
+      ${F.shown ? `
+        <div class="fx-lab">이렇게</div>
+        <p class="sent fx-fixed">${esc(f.fixed)}</p>
+        <p class="trans">${esc(f.why)}</p>
+        <div class="pills"><button class="pill" onclick="say(F.list[F.i].fixed)">${ICON.speaker}듣기</button><button class="pill" onclick="say(F.list[F.i].fixed, 0.7)">${ICON.tortoise}천천히</button></div>`
+      : `<p class="trans">소리 내어 고쳐 말해 본 뒤 아래를 누르세요.</p>`}
+    </div>
+    <div class="btns">${F.shown
+      ? `<button class="btn gray" onclick="fixMark(false)">다시 볼래요</button><button class="btn" onclick="fixMark(true)">맞게 말했어요</button>`
+      : `<button class="btn gray" onclick="fixPrev()" ${F.i ? "" : "disabled"} style="flex:0 0 32%">이전</button><button class="btn" onclick="fixReveal()">고친 문장 보기</button>`}
+    </div>`);
+}
+function fixReveal() { F.shown = true; fixShow(); say(F.list[F.i].fixed); }
+function fixPrev() { if (F.i > 0) { F.i--; F.shown = false; fixShow(); } }
+function fixMark(ok) {
+  const f = F.list[F.i];
+  db.fixAgain = db.fixAgain.filter(k => k !== f.key);
+  if (!ok) { db.fixAgain.push(f.key); if (!F.again.includes(f)) F.again.push(f); }
+  save();
+  F.i++; F.shown = false; fixShow();
+}
+function fixDone() {
+  const n = F.list.length, w = F.again.length;
+  render(navbar(textBtn("완료", "home()", true), "고쳐 말하기", "", false) + `
+    <div class="done">
+      <div class="circle" style="background:${w ? "var(--orange)" : "var(--green)"}">${w ? ICON.star : ICON.check}</div>
+      <div class="big">${n - w} / ${n}</div>
+      <div class="small">${w ? `다시 볼 ${w}개는 다음에 먼저 나와요.` : "모두 맞게 말했어요."}</div>
+    </div>
+    <div class="stack">
+      ${w ? `<button class="btn" onclick="startFix(shuffle(F.again))">다시 볼 ${w}개 지금 다시</button>` : ""}
+      <button class="btn gray" onclick="startFix(shuffle(F.list))">한 번 더</button>
+    </div>`);
 }
 function home() {
-  S = null; screen = home;
+  S = null; F = null; screen = home;
   if (typeof updateWaiting !== "undefined" && updateWaiting) setTimeout(applyUpdateIfIdle, 0);
   const total = pickedItems().length;
   const m = markedItems().length;
@@ -1396,7 +1488,7 @@ async function syncNow() {
 function applyRemote(data) {
   db = data; normalize(); mergeWords(); saveLocal();
   const typing = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
-  if (!S && screen && !typing && !$("#alert") && !$("#dlg") && !$("#sheet")) screen();
+  if (!S && !F && screen && !typing && !$("#alert") && !$("#dlg") && !$("#sheet")) screen();
 }
 async function startSync() {
   sync = { code: newCode() }; saveSync();
@@ -1430,6 +1522,7 @@ function mergeData(a, b) {
   out.known = uni(a.known, b.known).filter(k => !out.marked.includes(k)); // 한쪽이라도 별표면 아직 모르는 단어
   out.seen = uni(a.seen, b.seen); out.removed = uni(a.removed, b.removed);
   out.picked = uni(a.picked, b.picked);
+  out.fixAgain = uni(a.fixAgain, b.fixAgain);
   out.chapterAlias = Object.assign({}, b.chapterAlias, a.chapterAlias);
   out.days = out.days || [];
   for (const d of b.days || []) {
@@ -1520,7 +1613,7 @@ async function checkUpdate() {
 }
 function applyUpdateIfIdle() {
   const typing = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
-  if (updateWaiting && !S && !typing && !$("#alert") && !$("#dlg") && !$("#sheet")) location.reload();
+  if (updateWaiting && !S && !F && !typing && !$("#alert") && !$("#dlg") && !$("#sheet")) location.reload();
 }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkUpdate(); });
 setInterval(() => { if (document.visibilityState === "visible") checkUpdate(); }, 5 * 60 * 1000);
