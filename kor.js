@@ -305,4 +305,8 @@ const KOR = {
   "take your time": "[테]익 유얼 [타]임", "verify": "[베]리파이", "transfer to": "트랜스[펄] 투", "cheat on": "[칫] 언", "under pressure": "[언]덜 [프레]셜",
   "too good": "[투] [굿]", "on paper": "언 [페]이펄", "report": "리[폴]트", "professor": "프러[페]썰", "knowledge": "[날]리지",
   "catch": "[캐]치", "proctor": "[프락]털",
+  // 회화 08
+  "exhausted": "이그[조]스티드", "soccer player": "[싸]컬 [플]레이얼", "window shopping": "[윈]도우 [샤]핑", "try on": "[트라]이 언",
+  "one thing at a time": "[원] [띵] 앳 어 [타]임", "on my mind": "언 마이 [마]인드", "to-do list": "투[두] 리스트", "mess": "[메]스",
+  "guilty": "[길]티", "refreshed": "리[프레]쉬트", "the first thing": "더 [펄]스트 [띵]", "tryout": "[트라]이아웃", "struggle": "[스뜨러]글",
 };

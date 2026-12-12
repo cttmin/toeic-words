@@ -317,4 +317,8 @@ const PRON = {
   "take your time": "teɪk jər taɪm", "verify": "ˈverɪfaɪ", "transfer to": "trænsˈfɜːr tə", "cheat on": "tʃiːt ɑːn", "under pressure": "ˈʌndər ˈpreʃər",
   "too good": "tuː ɡʊd", "on paper": "ɑːn ˈpeɪpər", "report": "rɪˈpɔːrt", "professor": "prəˈfesər", "knowledge": "ˈnɑːlɪdʒ",
   "catch": "kætʃ", "proctor": "ˈprɑːktər",
+  // 회화 08
+  "exhausted": "ɪɡˈzɔːstɪd", "soccer player": "ˈsɑːkər ˈpleɪər", "window shopping": "ˈwɪndoʊ ˈʃɑːpɪŋ", "try on": "traɪ ɑːn",
+  "one thing at a time": "wʌn θɪŋ ət ə taɪm", "on my mind": "ɑːn maɪ maɪnd", "to-do list": "təˈduː lɪst", "mess": "mes",
+  "guilty": "ˈɡɪlti", "refreshed": "rɪˈfreʃt", "the first thing": "ðə fɜːrst θɪŋ", "tryout": "ˈtraɪaʊt", "struggle": "ˈstrʌɡəl",
 };
