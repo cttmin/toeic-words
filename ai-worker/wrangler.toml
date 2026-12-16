@@ -1,0 +1,12 @@
+# 토익 단어 앱의 「AI에게 묻기」 중계 서버 (Cloudflare Worker)
+# 키와 비밀번호는 여기 적지 말고 아래 명령으로 넣어요:
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put APP_PASS
+name = "toeic-words-ai"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# 이 주소에서 연 앱만 부를 수 있어요 (쉼표로 여러 개)
+ALLOWED_ORIGINS = "https://cttmin.github.io"
