@@ -309,4 +309,8 @@ const KOR = {
   "exhausted": "이그[조]스티드", "soccer player": "[싸]컬 [플]레이얼", "window shopping": "[윈]도우 [샤]핑", "try on": "[트라]이 언",
   "one thing at a time": "[원] [띵] 앳 어 [타]임", "on my mind": "언 마이 [마]인드", "to-do list": "투[두] 리스트", "mess": "[메]스",
   "guilty": "[길]티", "refreshed": "리[프레]쉬트", "the first thing": "더 [펄]스트 [띵]", "tryout": "[트라]이아웃", "struggle": "[스뜨러]글",
+  // 회화 09
+  "surgery": "[썰]저리", "break my leg": "[브레]익 마이 [레]그", "illness": "[일]너스", "be hospitalized": "비 [하]스피털라이즈드",
+  "swine flu": "[스와]인 플루", "healthy lifestyle": "[헬]씨 [라]이프스타일", "aside from": "어[싸]이드 프럼",
+  "think critically": "띵크 [크리]티클리", "stay calm": "스떼이 [캄]", "go abroad": "고우 어브[로]드", "at least": "앳 [리]스트",
 };

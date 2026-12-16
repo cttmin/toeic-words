@@ -321,4 +321,8 @@ const PRON = {
   "exhausted": "ɪɡˈzɔːstɪd", "soccer player": "ˈsɑːkər ˈpleɪər", "window shopping": "ˈwɪndoʊ ˈʃɑːpɪŋ", "try on": "traɪ ɑːn",
   "one thing at a time": "wʌn θɪŋ ət ə taɪm", "on my mind": "ɑːn maɪ maɪnd", "to-do list": "təˈduː lɪst", "mess": "mes",
   "guilty": "ˈɡɪlti", "refreshed": "rɪˈfreʃt", "the first thing": "ðə fɜːrst θɪŋ", "tryout": "ˈtraɪaʊt", "struggle": "ˈstrʌɡəl",
+  // 회화 09
+  "surgery": "ˈsɜːrdʒəri", "break my leg": "breɪk maɪ leɡ", "illness": "ˈɪlnəs", "be hospitalized": "bi ˈhɑːspɪtəlaɪzd",
+  "swine flu": "ˈswaɪn fluː", "healthy lifestyle": "ˈhelθi ˈlaɪfstaɪl", "aside from": "əˈsaɪd frəm",
+  "think critically": "θɪŋk ˈkrɪtɪkli", "stay calm": "steɪ kɑːm", "go abroad": "ɡoʊ əˈbrɔːd", "at least": "ət liːst",
 };

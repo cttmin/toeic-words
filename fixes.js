@@ -1,6 +1,6 @@
 // 회화 복습 「고쳐 말하기」: 수업에서 내가 실제로 한 말 → 고친 문장 → 왜
 // Day 이름은 words.js 의 「회화 복습」 Day 와 같아야 한다. 노트는 문서 폴더의 「회화 복습」.
-// 한 줄 = [내가 한 말, 하려던 말(한국어), 고친 문장, 왜, 습관 번호(00_반복_습관_한장.md 의 1–9, 없으면 0)]
+// 한 줄 = [내가 한 말, 하려던 말(한국어), 고친 문장, 왜, 습관 번호(00_반복_습관_한장.md 의 1–10, 없으면 0)]
 const FIXES = {
   "회화 01 · 12-02": [
     ["Today is tired.", "나 오늘 피곤해요.", "I'm tired today.", "피곤한 건 오늘이 아니라 나 → I'm", 3],
@@ -136,6 +136,23 @@ const FIXES = {
     ["When I go to conversation in school.", "학교에서 입단 테스트를 봤어요.", "I went to a tryout at school.", "입단 테스트 = tryout", 1],
     ["Pass the certificate. I feel very adjusted.", "자격증 시험에 붙었을 때 완전 녹초가 됐어요.", "When I passed the certificate exam, I felt exhausted.", "exhausted 발음, 과거 felt", 9],
   ],
+  "회화 09 · 12-16": [
+    ["I eat, you know, mixed rice, fried rice.", "점심에 볶음밥 먹었어요.", "I had fried rice for lunch.", "지난 일은 과거 → had", 1],
+    ["I think most part is brain.", "가장 중요한 부위는 뇌인 것 같아요.", "I think the most important part is the brain.", "the most important, the brain", 4],
+    ["Brain have to control my body.", "뇌는 내 몸을 조절해야 해요.", "The brain has to control my body.", "하나면 has, the 붙이기", 10],
+    ["When I'm playing game I broke my legs.", "축구하다가 다리가 부러졌어요.", "I broke my leg while I was playing soccer.", "~하다가 = while I was -ing, 한쪽이면 leg", 1],
+    ["Before I was young, I have swine flu.", "어릴 때 신종 플루에 걸렸어요.", "I had swine flu when I was young.", "어릴 때 = when I was young, 과거 had", 2],
+    ["It's good my lifestyle.", "나는 건강한 생활 습관을 가진 것 같아요.", "I think I have a healthy lifestyle.", "질문의 말을 그대로 받기", 3],
+    ["I think doctors have very stressful job.", "의사는 스트레스가 아주 많은 직업인 것 같아요.", "I think doctors have a very stressful job.", "job 앞에 a", 4],
+    ["Because they have response.", "책임이 크니까요.", "Because they have a lot of responsibility.", "response 는 응답, 책임은 responsibility", 8],
+    ["Yes, exciting but very hard.", "신나긴 하는데 많이 힘들어요.", "I'm excited, but it's very hard.", "내 기분은 excited", 8],
+    ["Doctors have to very many acknowledge and very calm personality.", "의사는 많은 지식과 침착한 성격이 필요해요.", "Doctors need a lot of knowledge and a calm personality.", "뒤에 명사면 need, 지식 = knowledge", 10],
+    ["Doctor have to very calm.", "의사는 침착해야 해요.", "Doctors have to stay calm.", "have to 뒤에는 동사 (be / stay)", 10],
+    ["Doctor very not calm, then other people same.", "의사가 침착하지 않으면 다른 사람들도 침착하지 못해요.", "If the doctor isn't calm, other people won't be calm either.", "만약 = if, ~도 아니다 = either", 3],
+    ["Because I don't have smart brain.", "내가 그만큼 똑똑하지 않아서요.", "Because I'm not smart enough.", "충분히 ~하지 않다 = not ~ enough", 0],
+    ["Usually I early sleep.", "나는 보통 일찍 자요.", "I usually go to bed early.", "일찍 자다 = go to bed early", 8],
+    ["More than early sleep, seven over sleep very important.", "일찍 자는 것보다 최소 일곱 시간 자는 게 더 중요해요.", "Sleeping at least seven hours is more important than going to bed early.", "최소 = at least, ~하는 것은 -ing", 3],
+  ],
 };
 
 // 「습관 연습」: 반복 습관 한 장(00_반복_습관_한장.md)의 습관마다 새 문장으로 연습
@@ -195,5 +212,11 @@ const DRILLS = [
     ["오늘 완전 녹초예요.", "I'm exhausted today."],
     ["어디 살아요? 언제 떠나요?", "Where do you live? When do you leave?"],
     ["나는 이제 어른이에요.", "I'm an adult now."],
+  ]},
+  { n: 10, title: "have to · has to", rule: "have to + 동사, 형용사면 have to be, 명사면 need — 주어가 하나(he · she · it)면 has to", items: [
+    ["나는 내일 일찍 일어나야 해요.", "I have to wake up early tomorrow."],
+    ["선생님은 인내심이 있어야 해요.", "Teachers have to be patient."],
+    ["내 친구는 시험공부를 해야 해요.", "My friend has to study for an exam."],
+    ["나는 잠이 더 필요해요.", "I need more sleep."],
   ]},
 ];
