@@ -294,6 +294,9 @@
   .done .circle svg { width: 34px; height: 34px; }
   .done .big { font-size: 34px; font-weight: 700; letter-spacing: .37px; font-variant-numeric: tabular-nums; }
   .done .small { color: var(--secondary); margin-top: 4px; font-size: 15px; }
+  .tts-stop { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60; display: flex; align-items: center; gap: 6px;
+    padding: 9px 14px; border: 0; border-radius: 20px; background: var(--tint); color: #fff; font: inherit; font-size: 14px; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+  .tts-stop[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -630,7 +633,25 @@ function pickVoice() {
   voice = vs[0] || null;
 }
 if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+/* claude.ai 안에서는 Claude 목소리로 읽어 줘요. 안 되는 곳에서는 기기 목소리. */
+let TTS = null, ttsOff = false;
+(() => { try { if (window.claude && claude.use) claude.use("tts").then(t => {
+  if (!t) return; TTS = t;
+  t.onState(e => {
+    const b = $("#ttsStop"); if (b) b.hidden = e.state === "idle";
+    if (e.reason === "not_granted" || e.reason === "unavailable") { TTS = null; ttsOff = true; }
+  });
+}).catch(() => {}); } catch (e) {} })();
+function ttsStop() { if (TTS) TTS.stop().catch(() => {}); const b = $("#ttsStop"); if (b) b.hidden = true; }
 function say(text, rate = 0.95) {
+  if (TTS) {
+    try { speechSynthesis.cancel(); } catch (e) {}
+    TTS.speak(String(text), { language: "en", rate: rate < 0.9 ? 0.75 : 1 }).catch(err => {
+      if (err && (err.code === "not_granted" || err.code === "unavailable")) { TTS = null; ttsOff = true; }
+    });
+    return;
+  }
+  if (ttsOff) return;
   if (!("speechSynthesis" in window)) return tell("읽어 주기를 쓸 수 없어요", "이 브라우저는 읽어 주기를 지원하지 않아요.");
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
@@ -749,6 +770,7 @@ function compareSaid(target, heard) {
 function fixListen() {
   if (!Rec || F.listening) return;
   try { speechSynthesis.cancel(); } catch (e) {}
+  ttsStop();
   const r = new Rec();
   r.lang = "en-US"; r.interimResults = false; r.maxAlternatives = 5;
   r.onresult = e => fixHeard([...e.results[0]].map(a => a.transcript));
@@ -1931,5 +1953,6 @@ setInterval(() => { if (document.visibilityState === "visible") checkUpdate(); }
 
 load(); loadSession(); home(); syncNow(); checkUpdate();
 </script>
+<button id="ttsStop" class="tts-stop" hidden onclick="ttsStop()" aria-label="읽기 멈추기">■ 멈추기</button>
 </body>
 </html>
