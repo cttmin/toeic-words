@@ -598,10 +598,10 @@ const PKEY = "toeic-words-pron";
 const pronCache = (() => { try { return JSON.parse(localStorage.getItem(PKEY)) || {}; } catch (e) { return {}; } })();
 function pronOf(it) {
   const k = it.word.toLowerCase();
-  return (typeof PRON !== "undefined" && PRON[k]) || pronCache[k] || "";
+  return (typeof PRON !== "undefined" && PRON[k]) || (typeof PYEON_PRON !== "undefined" && PYEON_PRON[k]) || pronCache[k] || "";
 }
 // 한글 발음: [ ] 안은 힘줘서 읽는 부분 → 굵게
-function korOf(it) { return (typeof KOR !== "undefined" && KOR[it.word.toLowerCase()]) || ""; }
+function korOf(it) { const k = it.word.toLowerCase(); return (typeof KOR !== "undefined" && KOR[k]) || (typeof PYEON_KOR !== "undefined" && PYEON_KOR[k]) || ""; }
 const korHTML = s => esc(s).replace(/\[(.+?)\]/g, "<b>$1</b>");
 function ipaHTML(it, cls = "ipa") {
   const p = pronOf(it), k = korOf(it);
