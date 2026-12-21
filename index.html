@@ -400,7 +400,11 @@ function mergeWords() {
     const day = db.days.find(x => (x.orig || x.name) === d.day);
     if (!day) continue;
     day.items = d.items.map(a => { const it = toItem(a), old = day.items.find(x => keyOf(x) === keyOf(it));
-      if (!old) return it; if (it.syn) old.syn = it.syn; return old; });
+      if (!old) return it; if (it.syn) old.syn = it.syn;
+        // 뜻을 바로잡은 단어: 예전 뜻 그대로일 때만 새 뜻으로 (직접 고친 뜻은 그대로)
+        const fx = typeof MEANING_FIX !== "undefined" && MEANING_FIX[it.word];
+        if (fx && old.meaning === fx[0]) old.meaning = fx[1];
+        return old; });
   }
   // 고른 챕터에 체크된 Day 가 하나도 없으면 첫 Day 를 골라 둠
   const cds = chapterDays();
