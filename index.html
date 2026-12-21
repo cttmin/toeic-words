@@ -116,6 +116,8 @@
   .card-head { display: flex; align-items: flex-start; gap: 12px; }
   .word { font-size: 28px; font-weight: 700; letter-spacing: .36px; line-height: 1.2; margin: 0; }
   .meaning { color: var(--secondary); margin: 4px 0 0; }
+  .syn { color: var(--secondary); margin: 4px 0 0; font-size: 14px; }
+  .syn-s { color: var(--secondary); font-size: 14px; }
   .hr { height: .5px; background: var(--sep); margin: 16px 0; }
   .sent { font-size: 19px; line-height: 1.42; letter-spacing: -0.45px; margin: 0; }
   .trans { font-size: 16px; line-height: 1.45; color: var(--secondary); margin: 10px 0 0; letter-spacing: -0.3px; }
@@ -303,6 +305,7 @@
 <div class="wrap" id="app"></div>
 
 <script src="words.js"></script>
+<script src="pyeon.js"></script>
 <script src="pron.js"></script>
 <script src="kor.js"></script>
 <script src="fixes.js"></script>
@@ -391,12 +394,13 @@ function mergeWords() {
       day.items.push(toItem(a)); db.seen.push(k);
     }
   }
-  // 회화 복습 Day 는 words.js 그대로 맞춤 (Day 순서를 바꾸거나 문장을 고쳐도 예전 문장이 남지 않게)
+  // 회화 복습 · 편입영어 Day 는 단어 파일 그대로 맞춤 (Day 순서를 바꾸거나 문장을 고쳐도 예전 문장이 남지 않게)
   for (const d of WORDS) {
-    if (d.chapter !== TALK) continue;
+    if (d.chapter !== TALK && d.chapter !== PYEON) continue;
     const day = db.days.find(x => (x.orig || x.name) === d.day);
     if (!day) continue;
-    day.items = d.items.map(a => { const it = toItem(a); return day.items.find(x => keyOf(x) === keyOf(it)) || it; });
+    day.items = d.items.map(a => { const it = toItem(a), old = day.items.find(x => keyOf(x) === keyOf(it));
+      if (!old) return it; if (it.syn) old.syn = it.syn; return old; });
   }
   // 고른 챕터에 체크된 Day 가 하나도 없으면 첫 Day 를 골라 둠
   const cds = chapterDays();
@@ -407,7 +411,8 @@ function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(db)); } ca
 function save() { db.updatedAt = Date.now(); saveLocal(); schedulePush(); }
 function toItem(a) {
   return { word: a[0].trim(), meaning: (a[1] || "").trim(), sentence: (a[2] || "").trim(),
-           translation: (a[3] || "").trim(), chunk: (a[4] || "").trim() || guessChunk(a[1], a[3]) };
+           translation: (a[3] || "").trim(), chunk: (a[4] || "").trim() || guessChunk(a[1], a[3]),
+           ...(a[5] && a[5].trim() ? { syn: a[5].trim() } : {}) };
 }
 function guessChunk(meaning, translation) {
   meaning = (meaning || "").split(/[,;/]/)[0].trim();
@@ -669,6 +674,9 @@ const STEPS = [
 ];
 // 회화 챕터는 고르기 · 쓰기 없이 듣기만
 const TALK = "회화 복습";
+const PYEON = "편입영어 기출 2100";
+/* 편입 단어의 동의어 (유) */
+const synLine = it => it.syn ? `<br><span class="syn-s">유 ${esc(it.syn)}</span>` : "";
 const isTalk = () => chapterDays().some(d => (d.chapterOrig || d.chapter) === TALK);
 function stepRows(fn, total, talk = false) {
   return `<div class="group">` + (talk ? [1] : [1, 2, 3, 4]).map(n => `
@@ -1188,7 +1196,7 @@ const listenPill = (rate, label, icon = ICON.speaker) =>
 function step1(it) {
   render(studyBar() + `
     <div class="card">
-      <div class="card-head"><div class="grow"><p class="word">${esc(it.word)}</p>${ipaHTML(it, "ipa big")}<p class="meaning">${esc(it.meaning)}</p></div>${headBtns(it)}</div>
+      <div class="card-head"><div class="grow"><p class="word">${esc(it.word)}</p>${ipaHTML(it, "ipa big")}<p class="meaning">${esc(it.meaning)}</p>${it.syn ? `<p class="syn">유 ${esc(it.syn)}</p>` : ""}</div>${headBtns(it)}</div>
       <div class="hr"></div>
       <p class="sent">${markSentence(it)}</p>
       <p class="trans">${markTranslation(it)}</p>
@@ -1255,7 +1263,7 @@ function choose(k) {
   if (!ok) { missed(it); refreshStar(it); }
   // 맞혀도 틀려도 이 단어의 뜻을 한 번 더 보여 줌
   $("#fb").className = "fb";
-  $("#fb").innerHTML = (ok ? `<span class="ok-t">정답이에요.</span> ` : "") + `<b>${esc(it.word)}</b> ${esc(it.meaning)}` + (ok ? "" : `<br>${retryLink}`);
+  $("#fb").innerHTML = (ok ? `<span class="ok-t">정답이에요.</span> ` : "") + `<b>${esc(it.word)}</b> ${esc(it.meaning)}` + synLine(it) + (ok ? "" : `<br>${retryLink}`);
   $("#nx").disabled = false;
 }
 
@@ -1349,7 +1357,7 @@ function check() {
     document.body.insertAdjacentHTML("beforeend", `
       <div class="alert-bg" id="alert"><div class="alert">
         <div class="at">비슷해요</div>
-        <div class="am">정답은 「${esc(shownAnswer(it))}」(${esc(it.meaning)})예요.<br>쓰신 답: ${esc(val)}</div>
+        <div class="am">정답은 「${esc(shownAnswer(it))}」(${esc(it.meaning)})예요.${synLine(it)}<br>쓰신 답: ${esc(val)}</div>
         <div class="ab"><button onclick="settle(false)">모르는 걸로</button><button class="b" onclick="settle(true)">맞은 걸로</button></div>
       </div></div>`);
     return;
@@ -1365,8 +1373,8 @@ function settle(ok) {
   // 맞혀도 틀려도 이 단어의 뜻을 한 번 더 보여 줌 (STEP 2 와 같게)
   $("#fb").className = "fb";
   $("#fb").innerHTML = ok
-    ? `<span class="ok-t">정답이에요.</span> <b>${esc(it.word)}</b> ${esc(it.meaning)}`
-    : `정답 · <b>${esc(it.word)}</b> ${esc(it.meaning)}<br>${retryLink}`;
+    ? `<span class="ok-t">정답이에요.</span> <b>${esc(it.word)}</b> ${esc(it.meaning)}${synLine(it)}`
+    : `정답 · <b>${esc(it.word)}</b> ${esc(it.meaning)}${synLine(it)}<br>${retryLink}`;
   // STEP 3: 답을 낸 뒤에는 예문 해석도 보여 줌 (풀 때는 숨김)
   const sent = $("#app .card .card-head");
   if (S.step === 3 && it.translation && sent && !$("#app .card .trans"))
@@ -1470,16 +1478,17 @@ let SAMPLE = null;
 try { if (window.claude && claude.use) claude.use("sample").then(s => { SAMPLE = s; if (s && !S && typeof screen !== "undefined" && screen === home && !$("#sheet")) home(); }).catch(() => {}); } catch (e) {}
 const aiServer = () => !!(db.ai && db.ai.url && db.ai.pass);
 const aiReady = () => !!SAMPLE || aiServer();
-const AI_RULES = `너는 토익(TOEIC) 단어를 외우는 한국 학생을 돕는 영어 선생님이야.
+const AI_RULES = `너는 토익(TOEIC)과 편입영어 단어를 외우는 한국 학생을 돕는 영어 선생님이야.
 학생은 지금 단어 앱에서 공부하다가, 화면에 보이는 단어나 예문에 대해 바로 물어보고 있어.
 - 반드시 한국어로, 짧고 쉽게 답해. 보통 3~6줄이면 충분해. 학생이 길게 원할 때만 길게.
 - 휴대폰 화면이라 표나 마크다운 기호(#, **)는 쓰지 말고, 필요하면 짧은 줄바꿈과 「•」 목록만 써.
-- 예문을 들 때는 토익에 나올 법한 회사 · 사무실 · 행사 · 출장 · 쇼핑 상황으로 들고, 바로 아래에 해석을 붙여.
-- 품사, 자주 같이 쓰는 말, 헷갈리는 비슷한 단어, 토익에서 자주 나오는 쓰임을 우선 알려 줘.
+- 카드의 시험이 토익이면: 예문은 회사 · 사무실 · 행사 · 출장 · 쇼핑 상황으로 들고, 토익에서 자주 나오는 쓰임을 우선 알려 줘.
+- 카드의 시험이 편입영어면: 예문은 편입 시험(성균관대 · 건국대 · 홍익대 자연계) 독해처럼 과학 · 의학 · 경제 · 사회 주제의 문장으로 들고, 동의어 문제에 나올 유의어와 헷갈리는 비슷한 단어를 우선 알려 줘.
+- 예문 바로 아래에는 해석을 붙여. 품사와 자주 같이 쓰는 말도 알려 줘.
 - 확실하지 않은 건 아는 척하지 말고 그렇다고 말해.`;
 function aiCardText(c) {
   return ["[학생이 지금 보고 있는 카드]", "단어: " + c.word, c.meaning && "뜻: " + c.meaning,
-    c.sentence && "예문: " + c.sentence, c.translation && "해석: " + c.translation, "지금 하는 단계: STEP " + c.step].filter(Boolean).join("\n");
+    c.syn && "동의어: " + c.syn, c.sentence && "예문: " + c.sentence, c.translation && "해석: " + c.translation, "지금 하는 단계: STEP " + c.step, "시험: " + (c.pyeon ? "편입영어" : "토익")].filter(Boolean).join("\n");
 }
 const AI_ERR = { not_granted: "Claude 사용을 허용해야 AI 질문을 쓸 수 있어요. 페이지를 다시 열면 다시 물어봐요.",
   rate_limited: "잠깐 질문이 너무 많았어요. 조금 뒤에 다시 해 주세요.", usage_limit: "오늘 Claude 사용량을 다 썼어요." };
@@ -1487,7 +1496,9 @@ const aiPill = `<button class="pill ai" onclick="openAI()">${ICON.spark}AI 질�
 let AI = null; // 지금 카드의 대화 { key, msgs: [{ role, content }], busy }
 function aiCard() {
   const it = S.list[S.i];
-  return { word: it.word, meaning: it.meaning, sentence: it.sentence, translation: it.translation, step: S.step };
+  const day = db.days.find(d => d.items.includes(it));
+  return { word: it.word, meaning: it.meaning, syn: it.syn, sentence: it.sentence, translation: it.translation, step: S.step,
+    pyeon: !!(day && day.chapterOrig === PYEON) };
 }
 function openAI() {
   if (!aiReady()) return aiSetup(true);
@@ -1637,6 +1648,7 @@ function saveWord(k) {
   const v = [0, 1, 2, 3, 4].map(i => $("#f" + i).value);
   if (!v[0].trim() || !v[2].trim()) return;
   const item = toItem(v);
+  if (k !== undefined && d.items[k].syn) item.syn = d.items[k].syn;
   if (k === undefined) d.items.push(item);
   else {
     // 단어나 예문을 고쳐도 별표 · ✓ 는 그대로 따라가게
