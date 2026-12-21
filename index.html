@@ -876,6 +876,10 @@ function home() {
   const m = markedItems().length;
   render(navbar("", `<span class="small-title">TOEIC Words</span>`, textBtn("단어 관리", "manage()"), false) + `
     <h1 class="large">TOEIC Words</h1>
+    ${window.claude ? "" : `<div class="group" style="margin-top:12px">
+      <a class="cell" href="https://claude.ai/artifact/U8AfLVs3fakZsus5S1sZ2g" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+        <span class="grow two"><div><b>claude.ai 앱으로 옮겼어요</b></div><div class="sub" style="white-space:normal">편입영어 단어 · AI 질문 · 기록 자동 맞춤은 claude.ai 앱에만 있어요. 눌러서 열고 홈 화면에 추가하세요.</div></span>${ICON.chev}
+      </a></div>`}
     ${resumeRow()}
 
     <div class="group" style="margin-top:20px">
