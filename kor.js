@@ -313,4 +313,8 @@ const KOR = {
   "surgery": "[썰]저리", "break my leg": "[브레]익 마이 [레]그", "illness": "[일]너스", "be hospitalized": "비 [하]스피털라이즈드",
   "swine flu": "[스와]인 플루", "healthy lifestyle": "[헬]씨 [라]이프스타일", "aside from": "어[싸]이드 프럼",
   "think critically": "띵크 [크리]티클리", "stay calm": "스떼이 [캄]", "go abroad": "고우 어브[로]드", "at least": "앳 [리]스트",
+  // 회화 10
+  "four times a week": "[포]얼 타임즈 어 [위]크", "maintain": "메인[테]인", "hobby": "[하]비", "yet": "[옛]",
+  "toward the end of": "토얼드 디 [엔]더브", "heavy snow": "[헤]비 [스노]우", "get a tan": "게러 [탠]", "manly": "[맨]리",
+  "alone time": "얼[로]운 타임", "wear layers": "웨얼 [레]이얼즈", "neck warmer": "[넥] 워얼멀",
 };

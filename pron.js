@@ -325,4 +325,8 @@ const PRON = {
   "surgery": "ˈsɜːrdʒəri", "break my leg": "breɪk maɪ leɡ", "illness": "ˈɪlnəs", "be hospitalized": "bi ˈhɑːspɪtəlaɪzd",
   "swine flu": "ˈswaɪn fluː", "healthy lifestyle": "ˈhelθi ˈlaɪfstaɪl", "aside from": "əˈsaɪd frəm",
   "think critically": "θɪŋk ˈkrɪtɪkli", "stay calm": "steɪ kɑːm", "go abroad": "ɡoʊ əˈbrɔːd", "at least": "ət liːst",
+  // 회화 10
+  "four times a week": "fɔːr taɪmz ə wiːk", "maintain": "meɪnˈteɪn", "hobby": "ˈhɑːbi", "yet": "jet",
+  "toward the end of": "tɔːrd ði end əv", "heavy snow": "ˈhevi snoʊ", "get a tan": "ɡet ə tæn", "manly": "ˈmænli",
+  "alone time": "əˈloʊn taɪm", "wear layers": "wer ˈleɪərz", "neck warmer": "ˈnek ˌwɔːrmər",
 };

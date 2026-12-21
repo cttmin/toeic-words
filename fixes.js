@@ -1,6 +1,6 @@
 // 회화 복습 「고쳐 말하기」: 수업에서 내가 실제로 한 말 → 고친 문장 → 왜
 // Day 이름은 words.js 의 「회화 복습」 Day 와 같아야 한다. 노트는 문서 폴더의 「회화 복습」.
-// 한 줄 = [내가 한 말, 하려던 말(한국어), 고친 문장, 왜, 습관 번호(00_반복_습관_한장.md 의 1–10, 없으면 0)]
+// 한 줄 = [내가 한 말, 하려던 말(한국어), 고친 문장, 왜, 습관 번호(00_반복_습관_한장.md 의 1–11, 없으면 0)]
 const FIXES = {
   "회화 01 · 12-02": [
     ["Today is tired.", "나 오늘 피곤해요.", "I'm tired today.", "피곤한 건 오늘이 아니라 나 → I'm", 3],
@@ -153,6 +153,23 @@ const FIXES = {
     ["Usually I early sleep.", "나는 보통 일찍 자요.", "I usually go to bed early.", "일찍 자다 = go to bed early", 8],
     ["More than early sleep, seven over sleep very important.", "일찍 자는 것보다 최소 일곱 시간 자는 게 더 중요해요.", "Sleeping at least seven hours is more important than going to bed early.", "최소 = at least, ~하는 것은 -ing", 3],
   ],
+  "회화 10 · 12-20": [
+    ["Maybe one hour half.", "보통 한 시간 반 정도 운동해요.", "I usually work out for about an hour and a half.", "1시간 반 = an hour and a half", 3],
+    ["Now I'm not soccer player.", "이제 나는 축구 선수가 아니에요.", "I'm not a soccer player anymore.", "a, 이제는 아니다 = not ~ anymore", 4],
+    ["Because just my health, contain…", "건강을 유지하고 싶어서요.", "Because I want to maintain my health.", "contain 은 담다, 유지하다는 maintain", 8],
+    ["No snow, not yet.", "아직 눈이 안 왔어요.", "It hasn't snowed yet.", "no 대신 not, 날씨 주어는 it", 11],
+    ["I don't remember our currently date.", "정확한 날짜는 기억이 안 나요.", "I don't remember the exact date.", "정확한 = exact", 8],
+    ["First I bring it my tough clothes.", "먼저 두꺼운 옷을 꺼내요.", "First, I take out my thick clothes.", "꺼내다 = take out, 두꺼운 = thick", 8],
+    ["My bed under the clothes.", "겨울옷은 침대 밑에 있어요.", "My winter clothes are under my bed.", "under 는 앞에 → under my bed", 6],
+    ["Temperature is a little bit no cold.", "눈이 올 때는 그렇게 춥지 않아요.", "It's not that cold when it snows.", "no cold 대신 not cold, 날씨 주어는 it", 11],
+    ["Running outside when it's snow day.", "눈 올 때 밖에서 달리는 걸 좋아해요.", "I like running outside when it snows.", "I like 부터, 눈이 오다 = it snows", 3],
+    ["I want look like manly.", "남자다워 보이고 싶어요.", "I want to look manly.", "want to + 동사, look 뒤에 형용사", 5],
+    ["In winter I don't have meet people.", "겨울엔 사람들을 잘 안 만나요.", "I don't meet people much in winter.", "don't 뒤에 바로 동사", 11],
+    ["My close friends like me, the same personality.", "친한 친구들도 나랑 비슷해요. 성격이 같아요.", "My close friends are like me. We have the same personality.", "나와 비슷하다 = are like me", 3],
+    ["I'm learning to my daddy business now.", "지금 아빠 사업을 배우고 있어요.", "I'm learning my dad's business now.", "learn 뒤에 to 없이, 아빠의 = dad's", 6],
+    ["Yes, no pay.", "나는 돈을 안 받아요.", "I don't get paid.", "no 대신 don't, 돈을 받다 = get paid", 11],
+    ["I don't like many clothes wearing.", "옷을 껴입는 걸 안 좋아해요.", "I don't like wearing layers.", "껴입다 = wear layers, wearing 이 앞에", 8],
+  ],
 };
 
 // 「습관 연습」: 반복 습관 한 장(00_반복_습관_한장.md)의 습관마다 새 문장으로 연습
@@ -218,5 +235,11 @@ const DRILLS = [
     ["선생님은 인내심이 있어야 해요.", "Teachers have to be patient."],
     ["내 친구는 시험공부를 해야 해요.", "My friend has to study for an exam."],
     ["나는 잠이 더 필요해요.", "I need more sleep."],
+  ]},
+  { n: 11, title: "아니라는 말은 not", rule: "no cold ✗ → be동사면 It's not, 일반 동사면 don't / didn't, 아직이면 haven't ~ yet", items: [
+    ["오늘은 안 추워요.", "It's not cold today."],
+    ["나는 커피 안 마셔요.", "I don't drink coffee."],
+    ["어제 헬스장에 안 갔어요.", "I didn't go to the gym yesterday."],
+    ["아직 점심 안 먹었어요.", "I haven't had lunch yet."],
   ]},
 ];
