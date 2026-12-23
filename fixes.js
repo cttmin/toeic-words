@@ -1,6 +1,6 @@
 // 회화 복습 「고쳐 말하기」: 수업에서 내가 실제로 한 말 → 고친 문장 → 왜
 // Day 이름은 words.js 의 「회화 복습」 Day 와 같아야 한다. 노트는 문서 폴더의 「회화 복습」.
-// 한 줄 = [내가 한 말, 하려던 말(한국어), 고친 문장, 왜, 습관 번호(00_반복_습관_한장.md 의 1–11, 없으면 0)]
+// 한 줄 = [내가 한 말, 하려던 말(한국어), 고친 문장, 왜, 습관 번호(00_반복_습관_한장.md 의 1–13, 없으면 0)]
 const FIXES = {
   "회화 01 · 12-02": [
     ["Today is tired.", "나 오늘 피곤해요.", "I'm tired today.", "피곤한 건 오늘이 아니라 나 → I'm", 3],
@@ -170,16 +170,35 @@ const FIXES = {
     ["Yes, no pay.", "나는 돈을 안 받아요.", "I don't get paid.", "no 대신 don't, 돈을 받다 = get paid", 11],
     ["I don't like many clothes wearing.", "옷을 껴입는 걸 안 좋아해요.", "I don't like wearing layers.", "껴입다 = wear layers, wearing 이 앞에", 8],
   ],
+  "회화 11 · 12-21": [
+    ["Now I'm learning to my dad business.", "지금 아빠 사업을 배우고 있어요.", "I'm learning my dad's business now.", "learn 뒤에 to 없이, 아빠의 = dad's (회화 10 에도)", 6],
+    ["I want my bigger than my father company.", "아빠 회사보다 더 크게 키우고 싶어요.", "I want to make it bigger than my dad's company.", "want to + 동사, 크게 만들다 = make it bigger", 5],
+    ["Today I went to cafe for my study.", "오늘은 공부하러 카페에 갔어요.", "Today I went to a cafe to study.", "a cafe, ~하러 = to + 동사", 4],
+    ["What time is there?", "거기는 지금 몇 시예요?", "What time is it there?", "시간의 주어는 it", 3],
+    ["I think myself.", "(돈 관리는) 혼자 배웠어요.", "I taught myself.", "혼자 배웠다 = taught myself", 1],
+    ["Yes, I didn't have problems.", "(문제 없었어요?) 네, 아무 문제 없었어요.", "No, I didn't have any problems.", "아니라는 답은 Yes 가 아니라 No 부터", 13],
+    ["Yes, I have never seen before.", "(사기당한 적 있어요?) 아니요, 한 번도 없어요.", "No, I've never been scammed.", "No 부터, 사기당하다 = be scammed", 13],
+    ["I usually apple pay.", "나는 보통 애플페이를 써요.", "I usually use Apple Pay.", "동사 use 가 빠짐", 3],
+    ["Two months ago I can't use Apple Pay.", "두 달 전에는 애플페이를 못 썼어요.", "Two months ago, I couldn't use Apple Pay.", "그때 일이라 couldn't (선생님 교정)", 1],
+    ["My main account company is not able to Apple Pay.", "내 주거래 은행이 애플페이를 지원 안 했어요.", "My main bank didn't support Apple Pay.", "주거래 은행 = my main bank, 지원하다 = support", 8],
+    ["I very frequently forgot my wallet.", "나는 지갑을 아주 자주 깜빡해요.", "I very often forget my wallet.", "자주 그러면 현재 forget (선생님 교정)", 1],
+    ["I've never forgot my password.", "비밀번호를 잊어버린 적이 한 번도 없어요.", "I've never forgotten my password.", "have 뒤에는 forgotten (선생님 교정)", 1],
+    ["If I have one account, hacking my account, I lose my money.", "계좌가 하나뿐인데 해킹당하면 돈을 다 잃을 수 있어요.", "If I only have one account and it gets hacked, I can lose all my money.", "해킹당하다 = get hacked, 주어 it", 3],
+    ["I have to sleep.", "(피곤해서) 이제 자야 해요.", "I need to go to sleep.", "아무도 안 시키면 need to (선생님 설명)", 10],
+    ["Oh my god, you have to change.", "어머, 비밀번호 꼭 바꾸세요!", "Oh my god, you should change it!", "조언은 should", 10],
+  ],
 };
 
 // 「습관 연습」: 반복 습관 한 장(00_반복_습관_한장.md)의 습관마다 새 문장으로 연습
 // 같은 실수를 처음 보는 문장에서도 안 하게. 한 줄 = [하려던 말(한국어), 영어]
 const DRILLS = [
-  { n: 1, title: "지난 일은 과거형", rule: "어제 · 그때 · ~전에가 나오면 동사에 -ed (불규칙은 bought, went, ate …)", items: [
+  { n: 1, title: "지난 일은 과거형", rule: "어제 · 그때 · ~전에면 과거 (bought, went …). 단 자주 · 요즘은 현재, 지금까지는 have + p.p.", items: [
     ["어제 친구랑 축구했어요.", "I played soccer with my friend yesterday."],
     ["지난주에 새 신발을 샀어요.", "I bought new shoes last week."],
     ["오늘 아침에 늦게 일어나서 수업을 놓쳤어요.", "I woke up late this morning, so I missed my class."],
     ["주말에 가족이랑 외식했어요.", "I ate out with my family on the weekend."],
+    ["(늘 그래요) 나는 지갑을 자주 깜빡해요.", "I often forget my wallet."],
+    ["비밀번호를 잊어버린 적이 한 번도 없어요.", "I've never forgotten my password."],
   ]},
   { n: 2, title: "어릴 때 · 예전에 · 어릴 때부터", rule: "when I was a child (그때) · used to (예전엔 했다) · since I was a child (쭉 해 왔다)", items: [
     ["어릴 때 수영을 배웠어요.", "I learned to swim when I was a child."],
@@ -230,16 +249,25 @@ const DRILLS = [
     ["어디 살아요? 언제 떠나요?", "Where do you live? When do you leave?"],
     ["나는 이제 어른이에요.", "I'm an adult now."],
   ]},
-  { n: 10, title: "have to · has to", rule: "have to + 동사, 형용사면 have to be, 명사면 need — 주어가 하나(he · she · it)면 has to", items: [
+  { n: 10, title: "have to · need to · should", rule: "have to 꼭 해야 함(의무) · need to 필요해서 · should 조언 — 형용사면 have to be, 주어가 하나면 has to", items: [
     ["나는 내일 일찍 일어나야 해요.", "I have to wake up early tomorrow."],
     ["선생님은 인내심이 있어야 해요.", "Teachers have to be patient."],
     ["내 친구는 시험공부를 해야 해요.", "My friend has to study for an exam."],
     ["나는 잠이 더 필요해요.", "I need more sleep."],
+    ["피곤해서 자야겠어요.", "I'm tired. I need to go to sleep."],
+    ["(조언) 비밀번호를 바꾸는 게 좋겠어요.", "You should change your password."],
   ]},
   { n: 11, title: "아니라는 말은 not", rule: "no cold ✗ → be동사면 It's not, 일반 동사면 don't / didn't, 아직이면 haven't ~ yet", items: [
     ["오늘은 안 추워요.", "It's not cold today."],
     ["나는 커피 안 마셔요.", "I don't drink coffee."],
     ["어제 헬스장에 안 갔어요.", "I didn't go to the gym yesterday."],
     ["아직 점심 안 먹었어요.", "I haven't had lunch yet."],
+  ]},
+  { n: 13, title: "아니라는 답은 No 부터", rule: "내 답이 「아니다 · 안 했다」면 질문이 어떻든 No + not. 「네, 없어요」를 Yes 로 옮기지 않기", items: [
+    ["(You didn't have any problems?) 네, 없었어요.", "No, I didn't."],
+    ["(Have you ever been scammed?) 아니요, 한 번도 없어요.", "No, I've never been scammed."],
+    ["(Aren't you hungry?) 네, 배 안 고파요.", "No, I'm not hungry."],
+    ["(Didn't you see the movie?) 네, 안 봤어요.", "No, I didn't see it."],
+    ["(Don't you drink coffee?) 아니요, 마셔요.", "Yes, I do."],
   ]},
 ];

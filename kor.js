@@ -317,4 +317,9 @@ const KOR = {
   "four times a week": "[포]얼 타임즈 어 [위]크", "maintain": "메인[테]인", "hobby": "[하]비", "yet": "[옛]",
   "toward the end of": "토얼드 디 [엔]더브", "heavy snow": "[헤]비 [스노]우", "get a tan": "게러 [탠]", "manly": "[맨]리",
   "alone time": "얼[로]운 타임", "wear layers": "웨얼 [레]이얼즈", "neck warmer": "[넥] 워얼멀",
+  // 회화 11
+  "bank account": "[뱅]커 [카]운트", "savings": "[쎄]이빙즈", "figure out": "[피]겨라웃", "take advice from": "테익 어드[바]이스 프럼",
+  "been scammed": "빈 스[깸]드", "wasn't able to": "[워]즌 [에]이블 투", "carry a wallet": "[캐]리 어 [왈]릿", "forgetful": "펄[겟]풀",
+  "get hacked": "겟 [핵]트", "every three months": "[에]브리 [쓰]리 먼쓰", "have to": "[해]프 투", "need to": "[니]드 투",
+  "should": "[슈]드", "an hour ahead": "언 [아]워 어[헤]드",
 };

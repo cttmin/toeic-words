@@ -329,4 +329,9 @@ const PRON = {
   "four times a week": "fɔːr taɪmz ə wiːk", "maintain": "meɪnˈteɪn", "hobby": "ˈhɑːbi", "yet": "jet",
   "toward the end of": "tɔːrd ði end əv", "heavy snow": "ˈhevi snoʊ", "get a tan": "ɡet ə tæn", "manly": "ˈmænli",
   "alone time": "əˈloʊn taɪm", "wear layers": "wer ˈleɪərz", "neck warmer": "ˈnek ˌwɔːrmər",
+  // 회화 11
+  "bank account": "bæŋk əˈkaʊnt", "savings": "ˈseɪvɪŋz", "figure out": "ˈfɪɡjər aʊt", "take advice from": "teɪk ədˈvaɪs frʌm",
+  "been scammed": "bɪn skæmd", "wasn't able to": "ˈwʌzənt ˈeɪbəl tə", "carry a wallet": "ˈkæri ə ˈwɑːlɪt", "forgetful": "fərˈɡetfəl",
+  "get hacked": "ɡet hækt", "every three months": "ˈevri θriː mʌnθs", "have to": "ˈhæf tə", "need to": "ˈniːd tə",
+  "should": "ʃʊd", "an hour ahead": "ən ˈaʊər əˈhed",
 };
