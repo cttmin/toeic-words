@@ -187,6 +187,23 @@ const FIXES = {
     ["I have to sleep.", "(피곤해서) 이제 자야 해요.", "I need to go to sleep.", "아무도 안 시키면 need to (선생님 설명)", 10],
     ["Oh my god, you have to change.", "어머, 비밀번호 꼭 바꾸세요!", "Oh my god, you should change it!", "조언은 should", 10],
   ],
+  "회화 12 · 12-22": [
+    ["Oh, I'm fine about you.", "잘 지내요. 선생님은요?", "I'm fine. How about you?", "되물을 땐 How about you?", 3],
+    ["Yeah, already I'm read this.", "네, 이미 읽었어요.", "Yes, I already read it.", "I'm 없이, 읽었다 = read (발음 레드)", 1],
+    ["I'm using phone maybe 6 hours.", "하루에 휴대폰을 6시간쯤 써요.", "I use my phone about six hours a day.", "늘 그러면 현재 use, my phone, 하루에 = a day", 4],
+    ["I'm learning to my dad business now.", "지금 아빠 사업을 배우고 있어요.", "I'm learning my dad's business now.", "세 번째! learn 뒤에 to 없이, dad's", 6],
+    ["I not frequently use Instagram, so sometimes I watched my friend's life.", "인스타는 자주 안 해요. 가끔 친구들 사는 거 구경만 해요.", "I don't use Instagram much. I just look at my friends' posts sometimes.", "not 앞에 don't, 늘 그러면 현재", 11],
+    ["Very hard my life, so I don't posting.", "요즘 너무 바빠서 글을 안 올려요.", "My life is really busy, so I don't post.", "주어 my life 부터, don't + 동사원형", 12],
+    ["I was student, but I taking a break from school.", "학생인데 지금 휴학 중이에요.", "I'm a student, but I'm taking a break from school.", "지금도 학생 → I'm a student, I'm taking", 4],
+    ["(Are you an only child?) Oh, yes. I have younger brother.", "(외동이에요?) 아니요, 남동생이 있어요.", "No, I'm not. I have a younger brother.", "외동이 아니면 No, a younger brother", 13],
+    ["Sometimes okay, but sometimes I didn't.", "괜찮을 때도 있고 아닐 때도 있어요.", "Sometimes it's okay, but sometimes it's not.", "늘 그런 일은 현재, 주어 it", 1],
+    ["If I go to a store, I didn't have to internet.", "가게에 갈 때는 인터넷이 필요 없어요.", "When I go to a store, I don't need the internet.", "필요 없다 = don't need, 현재", 1],
+    ["I don't know where is my wallet.", "내 지갑이 어디 있는지 모르겠어요.", "I don't know where my wallet is.", "문장 안 질문은 주어 + 동사 순서", 12],
+    ["Very popular, right?", "(그 가족) 엄청 유명하죠?", "They're very famous, right?", "popular 는 인기 있는(좋은 뜻). 그냥 유명하다 = famous", 8],
+    ["I don't enter interesting my president.", "나는 정치에 관심이 없어요.", "I'm not interested in politics.", "내 관심 = interested in", 8],
+    ["First I don't never meet my friends.", "시험 전엔 친구를 절대 안 만나요.", "I never meet my friends before a big test.", "don't 와 never 는 같이 안 씀", 11],
+    ["I can't put on very many knowledge.", "AI를 쓰면 많이 못 배워요.", "When I use AI, I can't learn much.", "많이 배우다 = learn a lot (선생님)", 8],
+  ],
 };
 
 // 「습관 연습」: 반복 습관 한 장(00_반복_습관_한장.md)의 습관마다 새 문장으로 연습
@@ -263,11 +280,20 @@ const DRILLS = [
     ["어제 헬스장에 안 갔어요.", "I didn't go to the gym yesterday."],
     ["아직 점심 안 먹었어요.", "I haven't had lunch yet."],
   ]},
+  { n: 12, title: "영어 순서로", rule: "주어 + 동사 먼저, 장소(under · outside)는 뒤에. 문장 안 질문은 where + 주어 + 동사", items: [
+    ["내 지갑이 어디 있는지 모르겠어요.", "I don't know where my wallet is."],
+    ["요즘 내 생활이 너무 바빠요.", "My life is really busy these days."],
+    ["겨울옷은 침대 밑에 있어요.", "My winter clothes are under my bed."],
+    ["밖에서 달리는 걸 좋아해요.", "I like running outside."],
+    ["그 사람이 몇 살인지 몰라요.", "I don't know how old he is."],
+  ]},
   { n: 13, title: "아니라는 답은 No 부터", rule: "내 답이 「아니다 · 안 했다」면 질문이 어떻든 No + not. 「네, 없어요」를 Yes 로 옮기지 않기", items: [
     ["(You didn't have any problems?) 네, 없었어요.", "No, I didn't."],
     ["(Have you ever been scammed?) 아니요, 한 번도 없어요.", "No, I've never been scammed."],
     ["(Aren't you hungry?) 네, 배 안 고파요.", "No, I'm not hungry."],
     ["(Didn't you see the movie?) 네, 안 봤어요.", "No, I didn't see it."],
     ["(Don't you drink coffee?) 아니요, 마셔요.", "Yes, I do."],
+    ["(Are you an only child?) 아니요, 남동생이 있어요.", "No, I have a younger brother."],
+    ["(You're not interested in politics?) 네, 관심 없어요.", "No, I'm not."],
   ]},
 ];

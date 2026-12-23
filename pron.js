@@ -334,4 +334,9 @@ const PRON = {
   "been scammed": "bɪn skæmd", "wasn't able to": "ˈwʌzənt ˈeɪbəl tə", "carry a wallet": "ˈkæri ə ˈwɑːlɪt", "forgetful": "fərˈɡetfəl",
   "get hacked": "ɡet hækt", "every three months": "ˈevri θriː mʌnθs", "have to": "ˈhæf tə", "need to": "ˈniːd tə",
   "should": "ʃʊd", "an hour ahead": "ən ˈaʊər əˈhed",
+  // 회화 12
+  "only child": "ˈoʊnli tʃaɪld", "a day": "ə deɪ", "just for fun": "dʒʌst fər fʌn", "used to be": "ˈjuːst tə bi",
+  "expenses": "ɪkˈspensɪz", "ID": "ˌaɪˈdiː", "be down": "bi daʊn", "scan a QR code": "skæn ə ˌkjuːˈɑːr koʊd",
+  "can't focus": "kænt ˈfoʊkəs", "protest": "ˈproʊtest", "interested in": "ˈɪntrəstɪd ɪn", "lock in": "lɑːk ɪn",
+  "properly": "ˈprɑːpərli",
 };

@@ -322,4 +322,9 @@ const KOR = {
   "been scammed": "빈 스[깸]드", "wasn't able to": "[워]즌 [에]이블 투", "carry a wallet": "[캐]리 어 [왈]릿", "forgetful": "펄[겟]풀",
   "get hacked": "겟 [핵]트", "every three months": "[에]브리 [쓰]리 먼쓰", "have to": "[해]프 투", "need to": "[니]드 투",
   "should": "[슈]드", "an hour ahead": "언 [아]워 어[헤]드",
+  // 회화 12
+  "only child": "[오]운리 [차]일드", "a day": "어 [데]이", "just for fun": "저스트 펄 [펀]", "used to be": "[유]스트 투 비",
+  "expenses": "익[스뻰]시즈", "ID": "아이[디]", "be down": "비 [다]운", "scan a QR code": "스[캔] 어 큐[알] 코우드",
+  "can't focus": "캔트 [포]우커스", "protest": "[프로]테스트", "interested in": "[인]터레스티드 인", "lock in": "[락] 인",
+  "properly": "[프라]펄리",
 };
