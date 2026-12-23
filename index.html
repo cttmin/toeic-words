@@ -116,6 +116,8 @@
   .card-head { display: flex; align-items: flex-start; gap: 12px; }
   .word { font-size: 28px; font-weight: 700; letter-spacing: .36px; line-height: 1.2; margin: 0; }
   .meaning { color: var(--secondary); margin: 4px 0 0; }
+  .syn { color: var(--secondary); margin: 4px 0 0; font-size: 14px; }
+  .syn-s { color: var(--secondary); font-size: 14px; }
   .hr { height: .5px; background: var(--sep); margin: 16px 0; }
   .sent { font-size: 19px; line-height: 1.42; letter-spacing: -0.45px; margin: 0; }
   .trans { font-size: 16px; line-height: 1.45; color: var(--secondary); margin: 10px 0 0; letter-spacing: -0.3px; }
@@ -283,6 +285,7 @@
 <div class="wrap" id="app"></div>
 
 <script src="words.js"></script>
+<script src="pyeon.js"></script>
 <script src="pron.js"></script>
 <script src="kor.js"></script>
 <script src="fixes.js"></script>
@@ -370,12 +373,17 @@ function mergeWords() {
       day.items.push(toItem(a)); db.seen.push(k);
     }
   }
-  // 회화 복습 Day 는 words.js 그대로 맞춤 (Day 순서를 바꾸거나 문장을 고쳐도 예전 문장이 남지 않게)
+  // 회화 복습 · 편입영어 Day 는 단어 파일 그대로 맞춤 (Day 순서를 바꾸거나 문장을 고쳐도 예전 문장이 남지 않게)
   for (const d of WORDS) {
-    if (d.chapter !== TALK) continue;
+    if (d.chapter !== TALK && d.chapter !== PYEON) continue;
     const day = db.days.find(x => (x.orig || x.name) === d.day);
     if (!day) continue;
-    day.items = d.items.map(a => { const it = toItem(a); return day.items.find(x => keyOf(x) === keyOf(it)) || it; });
+    day.items = d.items.map(a => { const it = toItem(a), old = day.items.find(x => keyOf(x) === keyOf(it));
+      if (!old) return it; if (it.syn) old.syn = it.syn;
+        // 뜻을 바로잡은 단어: 예전 뜻 그대로일 때만 새 뜻으로 (직접 고친 뜻은 그대로)
+        const fx = typeof MEANING_FIX !== "undefined" && MEANING_FIX[it.word];
+        if (fx && old.meaning === fx[0]) old.meaning = fx[1];
+        return old; });
   }
   // 고른 챕터에 체크된 Day 가 하나도 없으면 첫 Day 를 골라 둠
   const cds = chapterDays();
@@ -386,7 +394,8 @@ function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(db)); } ca
 function save() { db.updatedAt = Date.now(); saveLocal(); schedulePush(); }
 function toItem(a) {
   return { word: a[0].trim(), meaning: (a[1] || "").trim(), sentence: (a[2] || "").trim(),
-           translation: (a[3] || "").trim(), chunk: (a[4] || "").trim() || guessChunk(a[1], a[3]) };
+           translation: (a[3] || "").trim(), chunk: (a[4] || "").trim() || guessChunk(a[1], a[3]),
+           ...(a[5] && a[5].trim() ? { syn: a[5].trim() } : {}) };
 }
 function guessChunk(meaning, translation) {
   meaning = (meaning || "").split(/[,;/]/)[0].trim();
@@ -572,10 +581,10 @@ const PKEY = "toeic-words-pron";
 const pronCache = (() => { try { return JSON.parse(localStorage.getItem(PKEY)) || {}; } catch (e) { return {}; } })();
 function pronOf(it) {
   const k = it.word.toLowerCase();
-  return (typeof PRON !== "undefined" && PRON[k]) || pronCache[k] || "";
+  return (typeof PRON !== "undefined" && PRON[k]) || (typeof PYEON_PRON !== "undefined" && PYEON_PRON[k]) || pronCache[k] || "";
 }
 // 한글 발음: [ ] 안은 힘줘서 읽는 부분 → 굵게
-function korOf(it) { return (typeof KOR !== "undefined" && KOR[it.word.toLowerCase()]) || ""; }
+function korOf(it) { const k = it.word.toLowerCase(); return (typeof KOR !== "undefined" && KOR[k]) || (typeof PYEON_KOR !== "undefined" && PYEON_KOR[k]) || ""; }
 const korHTML = s => esc(s).replace(/\[(.+?)\]/g, "<b>$1</b>");
 function ipaHTML(it, cls = "ipa") {
   const p = pronOf(it), k = korOf(it);
@@ -630,6 +639,9 @@ const STEPS = [
 ];
 // 회화 챕터는 고르기 · 쓰기 없이 듣기만
 const TALK = "회화 복습";
+const PYEON = "편입영어 기출 2100";
+/* 편입 단어의 동의어 (유) */
+const synLine = it => it.syn ? `<br><span class="syn-s">유 ${esc(it.syn)}</span>` : "";
 const isTalk = () => chapterDays().some(d => (d.chapterOrig || d.chapter) === TALK);
 function stepRows(fn, total, talk = false) {
   return `<div class="group">` + (talk ? [1] : [1, 2, 3, 4]).map(n => `
@@ -1140,7 +1152,7 @@ const listenPill = (rate, label, icon = ICON.speaker) =>
 function step1(it) {
   render(studyBar() + `
     <div class="card">
-      <div class="card-head"><div class="grow"><p class="word">${esc(it.word)}</p>${ipaHTML(it, "ipa big")}<p class="meaning">${esc(it.meaning)}</p></div>${headBtns(it)}</div>
+      <div class="card-head"><div class="grow"><p class="word">${esc(it.word)}</p>${ipaHTML(it, "ipa big")}<p class="meaning">${esc(it.meaning)}</p>${it.syn ? `<p class="syn">유 ${esc(it.syn)}</p>` : ""}</div>${headBtns(it)}</div>
       <div class="hr"></div>
       <p class="sent">${markSentence(it)}</p>
       <p class="trans">${markTranslation(it)}</p>
@@ -1207,7 +1219,7 @@ function choose(k) {
   if (!ok) { missed(it); refreshStar(it); }
   // 맞혀도 틀려도 이 단어의 뜻을 한 번 더 보여 줌
   $("#fb").className = "fb";
-  $("#fb").innerHTML = (ok ? `<span class="ok-t">정답이에요.</span> ` : "") + `<b>${esc(it.word)}</b> ${esc(it.meaning)}` + (ok ? "" : `<br>${retryLink}`);
+  $("#fb").innerHTML = (ok ? `<span class="ok-t">정답이에요.</span> ` : "") + `<b>${esc(it.word)}</b> ${esc(it.meaning)}` + synLine(it) + (ok ? "" : `<br>${retryLink}`);
   $("#nx").disabled = false;
 }
 
@@ -1301,7 +1313,7 @@ function check() {
     document.body.insertAdjacentHTML("beforeend", `
       <div class="alert-bg" id="alert"><div class="alert">
         <div class="at">비슷해요</div>
-        <div class="am">정답은 「${esc(shownAnswer(it))}」(${esc(it.meaning)})예요.<br>쓰신 답: ${esc(val)}</div>
+        <div class="am">정답은 「${esc(shownAnswer(it))}」(${esc(it.meaning)})예요.${synLine(it)}<br>쓰신 답: ${esc(val)}</div>
         <div class="ab"><button onclick="settle(false)">모르는 걸로</button><button class="b" onclick="settle(true)">맞은 걸로</button></div>
       </div></div>`);
     return;
@@ -1317,8 +1329,8 @@ function settle(ok) {
   // 맞혀도 틀려도 이 단어의 뜻을 한 번 더 보여 줌 (STEP 2 와 같게)
   $("#fb").className = "fb";
   $("#fb").innerHTML = ok
-    ? `<span class="ok-t">정답이에요.</span> <b>${esc(it.word)}</b> ${esc(it.meaning)}`
-    : `정답 · <b>${esc(it.word)}</b> ${esc(it.meaning)}<br>${retryLink}`;
+    ? `<span class="ok-t">정답이에요.</span> <b>${esc(it.word)}</b> ${esc(it.meaning)}${synLine(it)}`
+    : `정답 · <b>${esc(it.word)}</b> ${esc(it.meaning)}${synLine(it)}<br>${retryLink}`;
   // STEP 3: 답을 낸 뒤에는 예문 해석도 보여 줌 (풀 때는 숨김)
   const sent = $("#app .card .card-head");
   if (S.step === 3 && it.translation && sent && !$("#app .card .trans"))
@@ -1467,6 +1479,7 @@ function saveWord(k) {
   const v = [0, 1, 2, 3, 4].map(i => $("#f" + i).value);
   if (!v[0].trim() || !v[2].trim()) return;
   const item = toItem(v);
+  if (k !== undefined && d.items[k].syn) item.syn = d.items[k].syn;
   if (k === undefined) d.items.push(item);
   else {
     // 단어나 예문을 고쳐도 별표 · ✓ 는 그대로 따라가게
@@ -1720,7 +1733,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.ser
 // 앱 파일 두 개의 지문을 기억해 두고, 다시 볼 때 달라졌으면 새로고침 (공부 중엔 끝난 뒤에)
 let verSig = null, updateWaiting = false;
 async function siteSig() {
-  const texts = await Promise.all(["index.html", "words.js", "pron.js", "kor.js"].map(u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.text() : Promise.reject())));
+  const texts = await Promise.all(["index.html", "words.js", "pyeon.js", "pron.js", "kor.js"].map(u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.text() : Promise.reject())));
   let h = 5381; const s = texts.join("\u0000");
   for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
   return s.length + ":" + h;
