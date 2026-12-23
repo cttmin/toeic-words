@@ -339,4 +339,9 @@ const PRON = {
   "expenses": "ɪkˈspensɪz", "ID": "ˌaɪˈdiː", "be down": "bi daʊn", "scan a QR code": "skæn ə ˌkjuːˈɑːr koʊd",
   "can't focus": "kænt ˈfoʊkəs", "protest": "ˈproʊtest", "interested in": "ˈɪntrəstɪd ɪn", "lock in": "lɑːk ɪn",
   "properly": "ˈprɑːpərli",
+  // 회화 13
+  "transfer": "trænsˈfɜːr", "take a break from": "teɪk ə breɪk frʌm", "fast beat": "fæst biːt", "in person": "ɪn ˈpɜːrsən",
+  "hope to": "ˈhoʊp tə", "burned out": "bɜːrnd aʊt", "I can relate": "aɪ kən rɪˈleɪt", "made by AI": "meɪd baɪ ˌeɪˈaɪ",
+  "realistic": "ˌriːəˈlɪstɪk", "preference": "ˈprefərəns", "addicted to": "əˈdɪktɪd tə", "imitation": "ˌɪmɪˈteɪʃən",
+  "for about three weeks": "fər əˈbaʊt θriː wiːks",
 };

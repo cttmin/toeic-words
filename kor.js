@@ -327,4 +327,9 @@ const KOR = {
   "expenses": "익[스뻰]시즈", "ID": "아이[디]", "be down": "비 [다]운", "scan a QR code": "스[캔] 어 큐[알] 코우드",
   "can't focus": "캔트 [포]우커스", "protest": "[프로]테스트", "interested in": "[인]터레스티드 인", "lock in": "[락] 인",
   "properly": "[프라]펄리",
+  // 회화 13
+  "transfer": "트랜스[펄]", "take a break from": "테이커 [브레]익 프럼", "fast beat": "[패]스트 [비]트", "in person": "인 [펄]슨",
+  "hope to": "[호]웁 투", "burned out": "[번]드 아웃", "I can relate": "아이 컨 릴[레]잇", "made by AI": "[메]이드 바이 에이[아]이",
+  "realistic": "리-얼[리]스틱", "preference": "[프레]퍼런스", "addicted to": "어[딕]티드 투", "imitation": "이미[테]이션",
+  "for about three weeks": "펄 어바웃 [쓰]리 [윅]스",
 };

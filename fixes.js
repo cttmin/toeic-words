@@ -204,6 +204,24 @@ const FIXES = {
     ["First I don't never meet my friends.", "시험 전엔 친구를 절대 안 만나요.", "I never meet my friends before a big test.", "don't 와 never 는 같이 안 씀", 11],
     ["I can't put on very many knowledge.", "AI를 쓰면 많이 못 배워요.", "When I use AI, I can't learn much.", "많이 배우다 = learn a lot (선생님)", 8],
   ],
+  "회화 13 · 12-22-2": [
+    ["(How are you today?) Yeah.", "잘 지내요, 고마워요. 선생님은요?", "I'm good, thanks. How about you?", "How are you 에는 대답하고 되묻기", 0],
+    ["I'm changing music when I'm working out.", "운동할 때는 음악을 바꿔요.", "I change the music when I work out.", "늘 그러면 현재 (-ing ✗)", 1],
+    ["I want exchange… no, I changed my university.", "다른 대학으로 편입하고 싶어요.", "I want to transfer to another university.", "교환 exchange ↔ 편입 transfer, 앞으로 할 일은 want to", 8],
+    ["I want to be the fame more than famous university.", "지금 학교보다 더 유명한 대학에 가고 싶어요.", "I want to go to a more famous university than my current one.", "더 ~한 = more ~ than", 8],
+    ["I didn't many have experience, so I want various experience.", "경험이 많지 않아서 여러 가지를 해 보고 싶어요.", "I didn't have many experiences, so I want to try different things.", "many 는 명사 앞, want to try", 5],
+    ["He's producer.", "그 사람은 프로듀서예요.", "He's a producer.", "직업 앞에 a", 4],
+    ["She have really unique voice.", "그 가수는 목소리가 정말 독특해요.", "She has a really unique voice.", "she 뒤에는 has, a voice", 4],
+    ["She didn't have a high voice.", "그 가수는 목소리가 높지 않아요.", "Her voice isn't high.", "지금도 그러니까 현재", 1],
+    ["It's similar in Philippines.", "필리핀도 비슷해요?", "Is it similar in the Philippines?", "물을 땐 Is it ~?, the Philippines", 4],
+    ["(You don't like romantic movies?) Yes, I don't like.", "(로맨스 영화 안 좋아해요?) 네, 안 좋아해요.", "No, I don't. I like action movies.", "아니면 No (습관 13, 세 번째)", 13],
+    ["No, realistic, right?", "(AI 음악은) 진짜 같지 않아요.", "It doesn't sound real.", "no 대신 doesn't", 11],
+    ["My head didn't use, no grow up my knowledge.", "AI를 쓰면 머리를 안 써서 지식이 안 늘어요.", "I don't use my brain, so my knowledge doesn't grow.", "늘 그런 일은 현재, no 대신 doesn't", 11],
+    ["Because these days very useful, right?", "요즘엔 (AI가) 정말 유용하잖아요.", "Because it's very useful these days, right?", "주어 it's 가 빠짐", 3],
+    ["Oh no, no, I never seen before.", "(필리핀 선생님 본 적 있어요?) 아니요, 한 번도 못 봤어요.", "No, I've never seen any.", "have + p.p.", 1],
+    ["I saw that Philippines food is very good.", "필리핀 음식이 정말 맛있다고 들었어요.", "I heard that Filipino food is really good.", "들었다 = heard, 필리핀 음식 = Filipino food", 8],
+    ["I think three weeks ago maybe.", "(얼마나 배웠어요?) 3주쯤 됐어요.", "For about three weeks.", "How long 에는 ago 가 아니라 for", 8],
+  ],
 };
 
 // 「습관 연습」: 반복 습관 한 장(00_반복_습관_한장.md)의 습관마다 새 문장으로 연습
@@ -259,6 +277,9 @@ const DRILLS = [
     ["친구한테 돈을 좀 빌려줬어요.", "I lent my friend some money."],
     ["설거지는 귀찮아요.", "Doing the dishes is a hassle."],
     ["나는 역사에 관심이 있어요.", "I'm interested in history."],
+    ["다른 대학으로 편입하고 싶어요.", "I want to transfer to another university."],
+    ["필리핀 음식이 맛있다고 들었어요.", "I heard Filipino food is really good."],
+    ["(얼마나 배웠어요?) 3주쯤 됐어요.", "For about three weeks."],
   ]},
   { n: 9, title: "헷갈리는 발음", rule: "twelve ↔ twenty, exhausted ↔ adjusted, live ↔ leave, adult — 앱이 알아들으면 성공", items: [
     ["열두 살 때 축구를 시작했어요.", "I started playing soccer when I was twelve."],
@@ -295,5 +316,6 @@ const DRILLS = [
     ["(Don't you drink coffee?) 아니요, 마셔요.", "Yes, I do."],
     ["(Are you an only child?) 아니요, 남동생이 있어요.", "No, I have a younger brother."],
     ["(You're not interested in politics?) 네, 관심 없어요.", "No, I'm not."],
+    ["(You don't like romantic movies?) 네, 안 좋아해요.", "No, I don't."],
   ]},
 ];
