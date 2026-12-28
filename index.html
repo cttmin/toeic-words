@@ -628,6 +628,14 @@ function say(text, rate = 0.95) {
   if (voice) u.voice = voice; u.lang = voice ? voice.lang : "en-US"; u.rate = rate;
   speechSynthesis.speak(u);
 }
+// 자동으로 읽어 주기: 끄면 스텝에서 저절로 읽지 않아요 (스피커·듣기 버튼은 그대로). 기기마다 따로 기억
+const AKEY = "toeic-words-autosay";
+let autoSayOn = (() => { try { return localStorage.getItem(AKEY) !== "off"; } catch (e) { return true; } })();
+function setAutoSay(on) {
+  autoSayOn = on; try { localStorage.setItem(AKEY, on ? "on" : "off"); } catch (e) {}
+  if (!on && "speechSynthesis" in window) speechSynthesis.cancel();
+}
+function autoSay(text, rate) { if (autoSayOn) say(text, rate); }
 
 /* ---------- 홈 ---------- */
 const STEPS = [
@@ -765,7 +773,7 @@ function fixHeard(alts) {
   F.listening = false; F.heard = best.t; F.res = best.r; F.tries++;
   if (!best.r.pass) F.failed = true;
   F.shown = true; fixShow();
-  say(f.fixed);
+  autoSay(f.fixed);
 }
 function fixShow() {
   S = null; screen = fixShow;
@@ -808,7 +816,7 @@ function fixShow() {
       : `${Rec ? `<div class="btns">${micBtn}</div>` : ""}
          <div class="btns"><button class="btn gray" onclick="fixMark(false)">다시 볼래요</button><button class="btn gray" onclick="fixMark(true)">맞게 말했어요</button></div>`));
 }
-function fixReveal() { F.shown = true; F.failed = F.failed || !F.res; fixShow(); say(F.list[F.i].fixed); }
+function fixReveal() { F.shown = true; F.failed = F.failed || !F.res; fixShow(); autoSay(F.list[F.i].fixed); }
 function fixPrev() { if (F.i > 0) { fixStopListen(); F.i--; fixReset(); fixShow(); } }
 function fixMark(ok) {
   fixStopListen();
@@ -874,6 +882,11 @@ function home() {
         <span class="ic" style="background:var(--tint)">${ICON.shuffle}</span>
         <span class="grow">순서 섞기</span>
         <input type="checkbox" class="switch" ${db.shuffle ? "checked" : ""} onchange="setShuffle(this.checked)">
+      </label>
+      <label class="cell ico">
+        <span class="ic" style="background:var(--orange)">${ICON.speaker}</span>
+        <span class="grow">자동으로 읽어 주기</span>
+        <input type="checkbox" class="switch" ${autoSayOn ? "checked" : ""} onchange="setAutoSay(this.checked)">
       </label>
     </div>
     <div class="sf" id="countNote">${countNote()}</div>
@@ -1162,7 +1175,7 @@ function step1(it) {
       <button class="btn gray" onclick="prev()" ${S.i ? "" : "disabled"}>이전</button>
       <button class="btn" onclick="next()">다음</button>
     </div>`);
-  say(it.sentence);
+  autoSay(it.sentence);
 }
 
 // 뜻의 첫 낱말 끝으로 말의 종류 가늠: 동사 · 꾸밈말 · 부사 · 명사
@@ -1207,7 +1220,7 @@ function step2(it) {
     <div class="group">${S.opts.map((o, k) => `<button class="cell choice" onclick="choose(${k})"><span class="grow">${esc(o)}</span></button>`).join("")}</div>
     <div class="fb" id="fb"></div>
     ${qNav(`<button class="btn" id="nx" disabled onclick="next()">다음</button>`)}`);
-  say(it.sentence);
+  autoSay(it.sentence);
 }
 function choose(k) {
   if (S.answered) return; S.answered = true;
@@ -1271,7 +1284,7 @@ function step3(it) {
     <div class="fb" id="fb"></div>
     ${qNav(`<button class="btn gray" id="hint" onclick="hint()">힌트</button>
       <button class="btn" id="go" onclick="check()">확인</button>`)}`);
-  say(it.sentence);
+  autoSay(it.sentence);
   bindAnswer();
 }
 function bindAnswer() {
@@ -1290,7 +1303,7 @@ function step4(it) {
     <div class="fb" id="fb"></div>
     ${qNav(`<button class="btn gray" id="hint" onclick="hint()">힌트</button>
       <button class="btn" id="go" onclick="check()">확인</button>`)}`);
-  say(it.word);
+  autoSay(it.word);
   bindAnswer();
 }
 // 정답으로 보여 줄 말: STEP 3 은 예문 속 뜻, STEP 4 는 뜻의 첫 낱말
