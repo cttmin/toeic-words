@@ -344,4 +344,9 @@ const PRON = {
   "hope to": "ˈhoʊp tə", "burned out": "bɜːrnd aʊt", "I can relate": "aɪ kən rɪˈleɪt", "made by AI": "meɪd baɪ ˌeɪˈaɪ",
   "realistic": "ˌriːəˈlɪstɪk", "preference": "ˈprefərəns", "addicted to": "əˈdɪktɪd tə", "imitation": "ˌɪmɪˈteɪʃən",
   "for about three weeks": "fər əˈbaʊt θriː wiːks",
+  // 회화 14
+  "by myself": "baɪ maɪˈself", "hang out with": "hæŋ aʊt wɪð", "injury": "ˈɪndʒəri", "broke my leg": "broʊk maɪ leɡ",
+  "lean towards": "liːn təˈwɔːrdz", "stay in shape": "steɪ ɪn ʃeɪp", "it depends": "ɪt dɪˈpendz", "have plans": "hæv plænz",
+  "on vacation": "ɑːn veɪˈkeɪʃən", "stress relief": "stres rɪˈliːf", "once a week": "wʌns ə wiːk", "hang in there": "hæŋ ɪn ðer",
+  "build muscle": "bɪld ˈmʌsəl", "speak English well": "spiːk ˈɪŋɡlɪʃ wel",
 };

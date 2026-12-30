@@ -332,4 +332,9 @@ const KOR = {
   "hope to": "[호]웁 투", "burned out": "[번]드 아웃", "I can relate": "아이 컨 릴[레]잇", "made by AI": "[메]이드 바이 에이[아]이",
   "realistic": "리-얼[리]스틱", "preference": "[프레]퍼런스", "addicted to": "어[딕]티드 투", "imitation": "이미[테]이션",
   "for about three weeks": "펄 어바웃 [쓰]리 [윅]스",
+  // 회화 14
+  "by myself": "바이 마이[셀]프", "hang out with": "[행] 아웃 위드", "injury": "[인]저리", "broke my leg": "[브로]욱 마이 [렉]",
+  "lean towards": "[린] 터[워]즈", "stay in shape": "스[떼]이 인 [셰]입", "it depends": "잇 디[펜]즈", "have plans": "해브 [플랜]즈",
+  "on vacation": "온 베이[케]이션", "stress relief": "스[뜨레]스 릴[리]프", "once a week": "[원]스 어 [윅]", "hang in there": "[행] 인 데얼",
+  "build muscle": "[빌]드 [머]슬", "speak English well": "스[삐]크 [잉]글리시 [웰]",
 };

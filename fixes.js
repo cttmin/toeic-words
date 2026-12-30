@@ -222,6 +222,23 @@ const FIXES = {
     ["I saw that Philippines food is very good.", "필리핀 음식이 정말 맛있다고 들었어요.", "I heard that Filipino food is really good.", "들었다 = heard, 필리핀 음식 = Filipino food", 8],
     ["I think three weeks ago maybe.", "(얼마나 배웠어요?) 3주쯤 됐어요.", "For about three weeks.", "How long 에는 ago 가 아니라 for", 8],
   ],
+  "회화 14 · 12-30": [
+    ["(Any plans today?) Oh, maybe I met my friends.", "(오늘 계획 있어요?) 아마 친구들 만날 거예요.", "Maybe I'll meet my friends.", "앞으로 할 일에 met ✗ → I'll meet / I'm meeting", 1],
+    ["Yes, right, cold outside.", "네, 밖이 추워요.", "Yes, it's cold outside.", "날씨 주어는 it", 3],
+    ["Because my personality is introvert.", "내가 내향적인 사람이라서요.", "Because I'm an introvert.", "introvert 는 사람 → I'm an introvert", 4],
+    ["I STP.", "나는 ISTP예요.", "I'm an ISTP.", "I'm an + MBTI", 4],
+    ["When I meet my friends for play…", "친구들이랑 놀 때는요…", "When I hang out with my friends…", "놀다 = hang out (play 는 아이들 · 게임)", 8],
+    ["I broke my less.", "다리가 부러졌어요.", "I broke my leg.", "leg 는 렉 (less 레스 ✗)", 9],
+    ["Hobby, hobby. Just enjoy.", "그냥 취미로 해요. 재미로요.", "Just as a hobby, just for fun.", "취미로 = as a hobby", 8],
+    ["I don't like many reservations with my friends.", "사람들이랑 약속 잡는 걸 별로 안 좋아해요.", "I don't like having too many plans with people.", "reservation 은 식당 · 호텔 예약, 친구 약속은 plans", 8],
+    ["My job is computer programming.", "나는 컴퓨터 프로그래머예요.", "I'm a computer programmer.", "직업은 I'm a ~", 4],
+    ["I like sauna, like warm water, chill.", "바쁜 날 끝나면 사우나에서 쉬는 게 좋아요.", "After a busy day, I like to relax at the sauna.", "주어 + 동사, the sauna", 3],
+    ["Maybe one time a week.", "일주일에 한 번쯤이요.", "Maybe once a week.", "한 번 = once, 두 번 = twice", 8],
+    ["I want to grow up more than now my muscle.", "지금보다 근육을 더 키우고 싶어요.", "I want to build more muscle.", "근육은 build (grow up = 키가 크다 · 어른이 되다)", 8],
+    ["I want to speak well English.", "영어를 잘하고 싶어요.", "I want to speak English well.", "well 은 맨 뒤", 12],
+    ["If I go to English country, I have to speak in well English.", "영어 쓰는 나라에 가면 영어를 잘해야 하잖아요.", "If I go to an English-speaking country, I have to speak English well.", "영어권 나라 = an English-speaking country, well 은 맨 뒤", 12],
+    ["When I speak well English, it's follow help my work.", "영어를 잘하면 일에도 도움이 될 거예요.", "If I speak English well, it'll help my work too.", "~하면 = If, 도움이 될 거다 = it'll help", 12],
+  ],
 };
 
 // 「습관 연습」: 반복 습관 한 장(00_반복_습관_한장.md)의 습관마다 새 문장으로 연습
@@ -234,6 +251,7 @@ const DRILLS = [
     ["주말에 가족이랑 외식했어요.", "I ate out with my family on the weekend."],
     ["(늘 그래요) 나는 지갑을 자주 깜빡해요.", "I often forget my wallet."],
     ["비밀번호를 잊어버린 적이 한 번도 없어요.", "I've never forgotten my password."],
+    ["(오늘 계획) 이따 친구들 만나요.", "I'm meeting my friends later."],
   ]},
   { n: 2, title: "어릴 때 · 예전에 · 어릴 때부터", rule: "when I was a child (그때) · used to (예전엔 했다) · since I was a child (쭉 해 왔다)", items: [
     ["어릴 때 수영을 배웠어요.", "I learned to swim when I was a child."],
@@ -280,6 +298,8 @@ const DRILLS = [
     ["다른 대학으로 편입하고 싶어요.", "I want to transfer to another university."],
     ["필리핀 음식이 맛있다고 들었어요.", "I heard Filipino food is really good."],
     ["(얼마나 배웠어요?) 3주쯤 됐어요.", "For about three weeks."],
+    ["내일 친구랑 약속 있어요.", "I have plans with my friend tomorrow."],
+    ["근육을 더 키우고 싶어요.", "I want to build more muscle."],
   ]},
   { n: 9, title: "헷갈리는 발음", rule: "twelve ↔ twenty, exhausted ↔ adjusted, live ↔ leave, adult — 앱이 알아들으면 성공", items: [
     ["열두 살 때 축구를 시작했어요.", "I started playing soccer when I was twelve."],
@@ -307,6 +327,8 @@ const DRILLS = [
     ["겨울옷은 침대 밑에 있어요.", "My winter clothes are under my bed."],
     ["밖에서 달리는 걸 좋아해요.", "I like running outside."],
     ["그 사람이 몇 살인지 몰라요.", "I don't know how old he is."],
+    ["나는 영어를 잘하고 싶어요.", "I want to speak English well."],
+    ["우리 아빠는 요리를 정말 잘해요.", "My dad cooks really well."],
   ]},
   { n: 13, title: "아니라는 답은 No 부터", rule: "내 답이 「아니다 · 안 했다」면 질문이 어떻든 No + not. 「네, 없어요」를 Yes 로 옮기지 않기", items: [
     ["(You didn't have any problems?) 네, 없었어요.", "No, I didn't."],
