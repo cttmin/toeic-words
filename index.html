@@ -916,7 +916,14 @@ function home() {
       </button>
     </div>
     <div class="sf">${sync.code ? "폰 · 아이패드 · 노트북 기록이 같이 맞춰지고 있어요." : "켜면 폰 · 아이패드 · 노트북 기록이 같이 맞춰져요."}</div>
-    ${installRow()}`);
+    ${installRow()}
+    <div class="group" style="margin-top:30px">
+      <a class="cell ico" href="manual.html" style="text-decoration:none;color:inherit">
+        <span class="ic" style="background:var(--teal)">${ICON.book}</span>
+        <span class="grow">사용 설명서</span>${ICON.chev}
+      </a>
+    </div>
+    <div class="sf">설치 · 동기화 · 공부하는 법. 친구에게 앱을 알려 줄 때 이 페이지 링크를 보내도 돼요.</div>`);
 }
 function setCount(d) { setCountTo(db.count + d); }
 // 화면 전체를 다시 그리지 않고 숫자와 안내 문구만 바꿈 (연타해도 가볍게)
